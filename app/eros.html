@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Livret de bord Eros</title>
+<meta name="claude:search" content="Livret de bord pour téléphone d'un apprenti climatisation : journée type, repas remboursés, achats chez les fournisseurs et bons de livraison, cinq premiers jours pas à pas, entretien clim étape par étape, rapport Gazoleen, tarifs et règlement, cas où il faut appeler, compétences validées. Autres noms : guide entretien clim, check-list technicien, carnet de bord, fiche apprenti.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b1b33"><meta name="apple-mobile-web-app-title" content="APC Équipe"><script src="config.js"></script><script src="regles.js"></script><script src="sync.js"></script><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1728);--ink:light-dark(#0b1b33,#eef4fc);--soft:light-dark(#47576f,#aebdd3);--line:light-dark(#d3deec,#2a3a55);--blue:#1f6fc9;--field:light-dark(#1f6fc9,#174f91);--red:light-dark(#c8102e,#ff7d8f);--pale:light-dark(#e8f1fc,#16263f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:680px;margin:auto;padding-inline:16px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul{list-style:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:48px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}[hidden]{display:none!important}
+header{background:var(--field);color:#fff;padding:20px 0 0;display:flow-root}
+h1{font-size:32px;line-height:1.05;font-weight:800;font-stretch:112%}
+header p{margin:6px 0 14px}
+.nb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:16px;font-weight:600}
+.nb button{width:48px;border:2px solid #ffffff90;border-radius:10px;background:none;color:#fff;font-weight:700}
+.nb button[aria-pressed=true]{background:#fff;color:#0b3f7a}
+nav{position:sticky;top:0;z-index:2;background:light-dark(#0b1b33,#050c18)}
+nav .in{display:flex;padding-inline:6px}
+nav button{flex:1 1 auto;white-space:nowrap;border:0;background:none;color:#fff;font-weight:700;font-size:clamp(14px,4.1vw,16px);border-bottom:4px solid transparent;padding:0 3px}
+nav button[aria-current]{border-color:#ff5a6e}
+main{padding-block:18px 110px}
+.st{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px}
+.st button{flex:none;border:1.5px solid var(--line);background:none;border-radius:24px;padding:0 14px;font-weight:600;font-size:15px}
+.st .ok{background:var(--pale);border-color:var(--blue)}.st .ok::before{content:"✓ "}
+.st [aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:26px;line-height:1.15;font-weight:800;margin:6px 0}
+h3{font-size:19px;margin:24px 0 4px}
+.why{color:var(--soft)}
+.c{display:flex;gap:14px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 0;align-items:flex-start}
+.c i{flex:none;width:30px;height:30px;border:2.5px solid var(--blue);border-radius:8px;position:relative}
+.c[aria-pressed=true] i{background:var(--blue)}
+.c[aria-pressed=true] i::after{content:"";position:absolute;left:8px;top:2px;width:7px;height:14px;border:solid #fff;border-width:0 3.5px 3.5px 0;transform:rotate(45deg)}
+.c[aria-pressed=true] b{color:var(--soft);font-weight:500}
+.c b{display:block;font-weight:650;line-height:1.35}.c span span{display:block;color:var(--soft);font-size:15px}
+.stop{background:light-dark(#c8102e,#8f1226);color:#fff;border-radius:12px;padding:14px 16px;margin-top:18px}
+.stop b{font-size:18px}.stop li{padding:3px 0 3px 18px;position:relative}.stop li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;background:#fff}
+.bas{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 max(12px,env(safe-area-inset-bottom));z-index:2}
+.bas .in{display:flex;gap:10px}
+.go{flex:1;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;min-height:54px}
+.sec{border:1.5px solid var(--line);border-radius:12px;background:none;font-weight:700;padding:0 16px}
+.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.pay button{border:1.5px solid var(--line);border-radius:12px;background:none;font-weight:700;padding:8px;line-height:1.25;min-height:60px}
+.pay button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rep{background:var(--pale);border-radius:12px;padding:14px 16px}.rep li{margin-left:22px;padding:3px 0}ul.rep{list-style:disc}
+.tel{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:light-dark(#c8102e,#a5162e);color:#fff;font-weight:800;text-decoration:none;margin-top:16px;font-size:19px}
+.prix{width:100%;border-collapse:collapse;margin-top:6px}.prix td{border-bottom:1px solid var(--line);padding:11px 0;vertical-align:top}.prix td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+.tot{background:var(--pale);border-radius:12px;padding:14px 16px;margin:14px 0}.tot strong{display:block;font-size:40px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.but{border-left:0;background:var(--pale);border-radius:12px;padding:12px 16px;margin:10px 0 4px;font-weight:600}
+.jr{margin-top:8px}.jr li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.jr time{font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}.jr b{display:block;line-height:1.35}.jr span{color:var(--soft);font-size:15px}.jr .pa{background:var(--pale);border-radius:12px;border:0;padding:12px;margin:6px 0}
+.bar{height:12px;border-radius:6px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.det{margin-top:10px}.det summary{min-height:44px;display:flex;align-items:center;color:var(--soft);font-weight:600;cursor:pointer}
+.cp{width:100%;margin-top:8px}
+.pt{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.pt div{flex:1}.pt b{display:block;line-height:1.35}.pt span{color:var(--soft);font-size:15px;display:block;line-height:1.35}.pt .go,.pt input{flex:none;width:116px;min-height:52px}.pt .go:disabled{background:var(--line);color:var(--soft);cursor:default}.pt input{border:2px solid var(--blue);border-radius:12px;background:var(--pale);font-weight:800;text-align:center;font-size:18px;padding:0 6px}
+.pt input::-webkit-calendar-picker-indicator{display:none}
+.pt textarea{width:100%;margin-top:10px;font:inherit;color:inherit;border:2px solid var(--blue);border-radius:12px;background:var(--pale);padding:10px 12px}
+.sms{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;margin-top:12px;padding:6px 14px}
+.niv{padding:14px 0;border-bottom:1px solid var(--line)}
+.niv div{display:flex;gap:8px;margin-top:8px}.niv div button{flex:1;border:1.5px solid var(--line);border-radius:10px;background:none;font-weight:700}
+.niv div button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.niv em{font-style:normal;color:var(--blue);font-weight:700}
+.sc{position:relative;margin:-18px -16px 0;background:linear-gradient(#0c2a5e,#1f6fc9 58%,#ffb45c 100%);color:#fff;overflow:hidden;padding:18px 16px 0;text-align:center}
+.sc h2{font-size:34px;margin:0;font-stretch:112%}.sc .ti{font-weight:700;color:#ffd34d;font-size:18px}
+.sc .scene{display:block;width:calc(100% + 32px);height:auto;margin:2px -16px 0}
+.xpb{background:#0b1b33;margin:0 -16px;padding:14px 16px 18px;text-align:left}.xpb p{font-weight:650;margin-bottom:8px}
+.xp{height:18px;border-radius:9px;background:#ffffff2b;overflow:hidden}.xp i{display:block;height:100%;background:#ffd34d;transition:width .7s}
+.duo{display:flex;gap:8px;margin-top:12px}.duo button{flex:1;border:0;border-radius:12px;background:#ffffff1f;color:#fff;font-weight:700;padding:0 8px}
+@keyframes res{50%{transform:translateY(-3px)}}@keyframes cli{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}@keyframes saut{0%,100%{transform:none}35%{transform:translateY(-22px)}}
+.co{animation:res 3s ease-in-out infinite}.ye{animation:cli 4.5s infinite;transform-box:fill-box;transform-origin:center}.joie .co{animation:saut .8s ease-out 4}
+.carte{position:relative;margin-top:10px}.m{position:relative;display:grid;grid-template-columns:84px 1fr;gap:14px;padding:12px 0 26px;text-align:left}
+.m:not(:last-child)::before{content:"";position:absolute;left:38px;top:80px;bottom:-12px;border-left:7px dotted var(--line)}.m.ok:not(:last-child)::before{border-color:#f0b400}
+.md{position:relative;width:84px;height:84px;border-radius:26px;display:grid;place-items:center;color:#fff}.md svg{width:54px;height:54px}
+.m.no .md{background:var(--line)!important;color:var(--soft)}.m.ici .md{box-shadow:0 0 0 4px var(--bg),0 0 0 8px #ffd34d}
+.m h3{margin:0;font-size:21px;line-height:1.2}.m p{font-size:15px;color:var(--soft);line-height:1.4}.m .l{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px;margin-top:6px}
+.jg{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:5px}.jg i{display:block;height:100%}
+.dif{font-weight:800;font-size:15px}
+.q{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-weight:600}.q i{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:800;color:transparent}.q.f i{background:#ffd34d;border-color:#ffd34d;color:#0b1b33}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.gr button,.gr div{border:2px solid var(--line);border-radius:14px;background:none;min-height:88px;padding:6px 2px;font-size:13px;font-weight:650;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.gr svg{width:38px;height:38px}.gr [aria-pressed=true]{border-color:#f0b400;background:light-dark(#fff6d6,#3a3010)}.gr .v{color:var(--soft)}.gr .v svg{opacity:.3;filter:grayscale(1)}
+.demo{border:2px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:18px}.demo div{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.demo button{flex:1 1 120px;padding:0 6px}
+dialog{border:0;border-radius:22px;padding:0;width:min(360px,calc(100vw - 24px));max-height:92vh;background:var(--bg);color:var(--ink);text-align:center;overflow:auto}dialog::backdrop{background:#050c18d9}
+.fh{background:linear-gradient(#0c2a5e,#1f6fc9);color:#fff;padding:16px 16px 0}.fh svg{width:170px;height:auto;display:block;margin:0 auto}.fh h2{font-size:28px;margin:0}
+.fb{padding:16px 20px 20px}.fb p{margin-bottom:10px}.fb .pr{font-size:52px;font-weight:800;line-height:1;margin:4px 0 6px}.fb .go{width:100%}
+.ch{text-align:left;padding:0 18px 18px}.ch h3{margin:14px 0 6px;font-size:17px}.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:48px;height:48px;border-radius:50%;border:3px solid var(--line)}.sw button.tx{width:auto;border-radius:24px;padding:0 14px;background:none;font-weight:650;font-size:15px}.sw [aria-pressed=true]{border-color:#f0b400;box-shadow:0 0 0 3px #f0b40055}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}.conf i{position:absolute;top:-20px;width:9px;height:15px;animation:tb 2.6s ease-in forwards}@keyframes tb{to{transform:translateY(110vh) rotate(700deg)}}
+.aide{width:100%;margin:12px 0 2px}
+@media(prefers-reduced-motion:reduce){.conf{display:none}.co,.ye,.joie .co{animation:none}.xp i{transition:none}}
+.niv button:disabled{color:inherit;opacity:1;cursor:default}
+.net{display:block;text-align:center;padding:9px 12px;font-weight:650;font-size:15px;background:var(--pale)}.net.non{background:light-dark(#fff3cf,#3a3010)}
+.fini{width:100%;margin-top:18px;border:0;border-radius:16px;background:#ffd34d;color:#0b1b33;font-weight:800;font-size:20px;min-height:62px}.ch input{width:100%;min-height:54px;font:inherit;border:2px solid var(--blue);border-radius:12px;background:var(--pale);color:inherit;padding:0 14px}.ch .ks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ch .ks button{border:2px solid var(--line);border-radius:12px;background:none;font-weight:700;padding:6px}.ch .ks [aria-pressed=true]{border-color:#f0b400;background:light-dark(#fff3cf,#3a3010)}
+.att{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.att button{border:1.5px solid var(--line);border-radius:10px;background:none;padding:0 12px;font-weight:650}
+</style></head><body>
+<header><div class="in"><h1 id="h1"></h1><p id="hp"></p>
+<div class="nb" id="nbz"><span id="nl">Unités intérieures ici</span><span id="nb" role="group" aria-labelledby="nl"></span></div></div></header>
+<nav aria-label="Rubriques"><div class="in"><button data-t="niveau">Jeu</button><button data-t="jour">Journée</button><button data-t="jours">Jours</button><button data-t="faire">Clim</button><button data-t="prix">Prix</button><button data-t="appel">J'appelle</button></div></nav>
+<div class="net" id="net" role="status"></div><main class="in" id="v"></main>
+<div class="bas" id="bas"><div class="in"><button class="sec" id="neuf">Recommencer</button><button class="go" id="suite">Étape suivante</button></div></div>
+<dialog id="fete" aria-labelledby="ft"></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const N0={n:1,e:0,c:{},p:''};let S={...N0,...lire('clim2',{})},Q=lire('valid',{}),J={p:{jour:0,jours:8},c:{},...lire('jours5',{})},T=lire('onglet2','niveau'),arme=false;
+const gaz=`<a class="sms" target="_blank" rel="noopener" href="https://m25.gazoleen.com/">Ouvrir Gazoleen</a>`;
+const PAY={
+ ligne:['Déjà réglé en ligne',["Vérifie la note du rendez-vous : « réglé en ligne ».","Ne demande rien au client.","Dans le rapport, coche « Paiement reçu ? » et choisis « CB - Paiement en ligne »."]],
+ contrat:["Contrat d'entretien",["La visite est comprise dans le contrat : ne demande rien.","Si le client a pris un produit ou une réparation en plus, appelle Gabriel.","Dans le rapport, note « sous contrat »."]],
+ carte:['Carte ou lien',["En haut du rapport, appuie sur « CB » : un QR code s'affiche.","Vérifie le montant. Le client scanne le code avec son téléphone, ou tu lui envoies le lien avec « Envoyer par SMS ».","Attends qu'il te montre la confirmation.","Coche « Paiement reçu ? » et choisis « CB - Paiement en ligne »."]],
+ cheque:['Chèque',["Ordre : APC ESCACHE.","Vérifie le montant en chiffres et en lettres, la date et la signature.","Écris le nom du client au dos, puis prends le chèque en photo.","Range-le dans la pochette du camion et donne-le à Gabriel le soir.","Dans le rapport, coche « Paiement reçu ? », choisis « Chèque » et note le numéro en commentaire."]],
+ especes:['Espèces',["Appelle Gabriel avant d'accepter.","S'il est d'accord, compte devant le client, coche « Paiement reçu ? », choisis « Espèce » et note le montant en commentaire.","Remets l'argent à Gabriel le jour même."]],
+ plus:['Il ne paie pas maintenant',["Reste poli, n'insiste pas.","Dans le rapport, ne coche pas « Paiement reçu ? ».","Préviens Gabriel ou le secrétariat avant de partir."]]};
+const etapes=()=>{const L=[{t:'Avant de partir',d:"Cinq minutes au dépôt évitent un aller-retour.",l:[
+ ['Rendez-vous ouvert dans Gazoleen',"Adresse, téléphone, nombre de clims, note du client"],
+ ['Règlement vérifié',"Déjà payé en ligne, sous contrat, ou à encaisser ?"],
+ ['Matériel chargé',"Escabeau, bâche, seau, pulvérisateur, nettoyant clim, aspirateur, chiffons, tournevis, thermomètre"],
+ ['Téléphone chargé',"Il sert aux photos, au rapport et à la signature"]]},
+ {t:'Arrivée',d:"Le client doit savoir qui tu es et ce que tu vas faire.",l:[
+ ['Je me présente',"« Bonjour, Eros, de l'entreprise APC ESCACHE, je viens pour l'entretien de votre climatisation. »"],
+ ['Je demande si tout va bien',"Bruit, odeur, fuite d'eau, manque de froid ou de chaud"],
+ ['Je fais le tour des clims',"Le nombre correspond bien au rendez-vous"],
+ ['Je protège le sol et les meubles']]}];
+ for(let i=1;i<=S.n;i++)L.push({t:S.n>1?'Unité '+i:'Unité intérieure',u:1,d:"La photo d'abord : c'est ce qu'on oublie le plus.",l:[
+ ['Photo AVANT',"Capot ouvert, on voit l'état des filtres"],
+ ['Test avant nettoyage',"Elle démarre, souffle, pas de bruit anormal ni de code d'erreur"],
+ ['Courant coupé au disjoncteur',"Toujours avant d'ouvrir ou de pulvériser. Vérifie que plus rien ne s'allume"],
+ ['Filtres lavés et séchés'],
+ ['Échangeur et turbine nettoyés et désinfectés',"Respecte le temps de pose du produit"],
+ ['Bac et évacuation testés',"Verse un peu d'eau : elle doit s'écouler dehors"],
+ ['Photo APRÈS',"Même angle que la photo d'avant"]]});
+ L.push({t:'Groupe extérieur',u:1,d:"Toujours courant coupé, et les pieds au sol.",l:[
+ ['Photo du groupe',"Obligatoire dans le rapport"],
+ ['Photo de la plaque',"Marque, modèle et numéro de série doivent être lisibles"],
+ ['Échangeur nettoyé et dégagé',"Feuilles, poussière, rien devant la soufflerie"],
+ ['Fixations et supports solides',"Regarde aussi l'isolant des tuyaux"],
+ ['Courant remis, clim remise en route'],
+ ['Températures notées',"Soufflage de chaque unité, et température extérieure"]]});
+ L.push({t:'Rapport',r:1,d:"Fais-le sur place, devant l'appareil.",l:[
+ ["En arrivant : j'ouvre le rendez-vous et j'appuie sur « Démarrer »","L'heure d'arrivée s'enregistre. Je lis le cadre rouge s'il y en a un"],
+ ['« Créer », puis « Créer un rapport »'],
+ ['Je vérifie la prestation et le prix, puis « Saisir le rapport »',"Une prestation en plus : bouton « Services ». Un produit vendu : bouton « Produits »"],
+ ['Je choisis « Entretien climatisation »',"Pas « Rapport par défaut »"],
+ ['Je coche « Rendez-vous effectué ? »',"Seulement si le travail est vraiment fait. Sans cette coche, le rendez-vous reste « à faire ». Juste en dessous, je réponds aussi à « Rendez-vous terminé ? » : c'est obligatoire"],
+ ['Les lignes avec une barre rouge sont remplies',"Elles sont obligatoires"],
+ ["Je choisis l'installation",S.n>1?'Ici : '+(['','','Bi-split','Tri-split','Quadri-split','Cinq-split'][S.n])+". S'il y a plusieurs groupes extérieurs, fais un rapport par groupe":"Ici : Mono-split"],
+ ...(S.n>1?[['Je vérifie le prix',`Il faut ${S.n} unités en tout dans les prestations. S'il en manque, je les ajoute, sauf client sous contrat`]]:[]),
+ ['Les photos obligatoires sont mises',S.n>1?`Groupe extérieur et ${S.n} unités intérieures`:"Groupe extérieur et unité intérieure"],
+ ['Je coche seulement ce que j\'ai fait'],
+ ['Les deux températures sont écrites',"Soufflage et extérieure"],
+ ['Contrôle de fuite : « Non contrôlé »',"Sauf si Gabriel l'a fait lui-même"],
+ ['« À prévoir » est rempli',"Ce que j'ai vu et qu'il faudra réparer. Je le signale, Gabriel fait le devis"]]});
+ L.push({t:'Règlement',p:1,d:"Regarde d'abord dans quel cas tu es.",l:[['Le montant correspond à Gazoleen',"C'est toujours le prix du rendez-vous qui compte"],['Je coche « Paiement reçu ? » seulement si le client a payé',"Puis je choisis le type : CB - Paiement en ligne, chèque, espèce ou virement"]]});
+ L.push({t:'Avant de partir de chez le client',d:"Une fois envoyé, le rapport arrive au secrétariat.",l:[
+ ["J'explique au client ce que j'ai fait","Et je lui montre les photos avant et après"],
+ ["J'ai relu mon rapport en entier","Appareil, photos, températures, règlement. Si Gabriel est disponible, il le relit aussi"],
+ ["L'adresse mail du client est bonne","C'est là que part son rapport : je la lui fais relire"],
+ ['Logement de plus de 2 ans : je demande, puis je coche',"C'est pour la TVA. Moins de 2 ans, ou un doute : j'appelle Gabriel"],
+ ['Le client relit, puis signe avec le doigt',"« Relecture du document », puis « Signature client » et « Valider ». Personne ne signe à sa place"],
+ ["J'envoie le rapport","L'écran « Envoi en cours » monte jusqu'à 100 %. Je ne ferme pas Gazoleen et je ne verrouille pas le téléphone avant la fin"],
+ ['Je vérifie « Synchro »',"Pas de pastille rouge, et le rendez-vous est passé dans « Terminé »"],
+ ['Le chantier est propre',"Rien d'oublié, déchets emportés"]]});
+ return L};
+let P=lire('pointage',{});
+const jour=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},
+ PT=[['a','Arrivée au dépôt',"Dès que j'arrive, avant de charger"],['p','Pause de midi',"Quand j'arrête de travailler"],['r','Reprise après manger',"Quand je recommence"],['f','Fin du travail',"Seulement quand le camion est à jour"]],
+ mn=h=>+h.slice(0,2)*60+ +h.slice(3),hh=h=>h?+h.slice(0,2)+'h'+h.slice(3):'non pointé',
+ tot=o=>{const v=['a','p','r','f'].map(k=>o[k]).filter(Boolean).map(mn);if(!o.a||!o.f||!o.p!==!o.r)return'';if(v.some((x,i)=>i&&x<v[i-1]))return'ordre';const t=mn(o.f)-mn(o.a)-(o.p?mn(o.r)-mn(o.p):0);return Math.floor(t/60)+'h'+String(t%60).padStart(2,'0')},
+ fr=k=>new Date(k+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),
+ recap=k=>{const o=P[k],t=tot(o);return'Pointage Eros, '+fr(k)+'\n'+PT.map(x=>x[1]+' : '+hh(o[x[0]])+((o.m||'').includes(x[0])?' (corrigé)':'')).join('\n')+(t&&t!=='ordre'?'\nTotal travaillé : '+t:'')+'\nCamion à jour pour demain : '+(o.c?'oui':'non')};
+const VAL={},FORM='https://docs.google.com/forms/d/e/1FAIpQLSeq3U8uKrWtPQrpju4NT7qpGPnwPyPFNyXNmUYDeVvkbHjepA/viewform?usp=pp_url&',
+ envoi=k=>{const o=P[k],t=tot(o),v={1020810460:'Eros',697512341:k.split('-').reverse().join('/'),877454400:o.a,1036103119:o.p,1065586577:o.r,197549022:o.f,472755248:t==='ordre'?'à vérifier':t,20408618:PT.filter(x=>(o.m||'').includes(x[0])).map(x=>x[1]).join(', ')||'non',1092870402:o.c?'oui':'non',646100640:o.e,1724571533:o.k1&&String(nb(o.k1)),997375500:o.k2&&String(nb(o.k2)),782453754:o.gk&&String(nb(o.gk)),1016859688:o.gl,1454760664:o.gm,949804452:o.rf,102390912:(o.rn||'').replace(/\s*\n\s*/g,' ; ')};
+  VAL[k]=Object.fromEntries(Object.entries(v).filter(x=>x[1]&&({697512341:'Date',877454400:'Arrivée au dépôt',1036103119:'Pause de midi',1065586577:'Reprise après manger',197549022:'Fin du travail',472755248:'Total travaillé',20408618:'Heures corrigées',1092870402:'Camion à jour pour demain',646100640:'Montant du repas',1724571533:'Kilomètres le matin',997375500:'Kilomètres le soir',782453754:'Plein : kilomètres au compteur',1016859688:'Plein : litres',1454760664:'Plein : montant',949804452:'Rendez-vous faits',102390912:'Rendez-vous pas faits et raison'})[x[0]]).map(x=>[({697512341:'Date',877454400:'Arrivée au dépôt',1036103119:'Pause de midi',1065586577:'Reprise après manger',197549022:'Fin du travail',472755248:'Total travaillé',20408618:'Heures corrigées',1092870402:'Camion à jour pour demain',646100640:'Montant du repas',1724571533:'Kilomètres le matin',997375500:'Kilomètres le soir',782453754:'Plein : kilomètres au compteur',1016859688:'Plein : litres',1454760664:'Plein : montant',949804452:'Rendez-vous faits',102390912:'Rendez-vous pas faits et raison'})[x[0]],String(x[1])]));return`<button type="button" class="sms" style="width:100%;border:0" data-heures="${k}">Envoyer mes heures</button>`},
+ plan=h=>`<details class="det"><summary>Ça ne marche pas ?</summary>${h}</details>`;
+const ch=(o,m,t,d,x='numeric')=>`<div class="pt"><div><b>${t}</b><span>${d}</span></div><input type="text" inputmode="${x}" maxlength="9" aria-label="${t}" data-m="${m}" value="${esc(o[m]||'')}"></div>`,
+ nb=x=>parseFloat(String(x||'').replace(/\s/g,'').replace(',','.'))||0,
+ kmj=o=>o.k1&&o.k2?nb(o.k2)-nb(o.k1):0,
+ kmsg=o=>(o.k1&&o.k2?(kmj(o)<0||kmj(o)>600?`<div class="stop"><b>Vérifie les kilomètres</b><p>${kmj(o)<0?'Le soir est plus petit que le matin.':'Plus de 600 km dans la journée, il y a sûrement une erreur.'}</p></div>`:`<p class="but">${kmj(o)} km aujourd'hui</p>`):''),
+ cam=o=>`<h3>Le camion</h3>`+ch(o,'k1','Kilomètres le matin','Compteur au départ du dépôt')+ch(o,'k2','Kilomètres le soir','Compteur au retour')+`<div id="kmsg" aria-live="polite">${kmsg(o)}</div>`+
+  `<details class="det" ${o.gk||o.gl||o.gm?'open':''}><summary>J'ai fait le plein</summary><p class="why">Toujours à ras, sinon la consommation est fausse.</p>${ch(o,'gk','Compteur au plein','En kilomètres')}${ch(o,'gl','Litres','Sur le ticket','decimal')}${ch(o,'gm','Montant payé','En euros, sur le ticket','decimal')}${sms('Envoyer la photo du ticket et du compteur',"Bonjour Gabriel, plein du Trafic du "+new Date().toLocaleDateString('fr-FR')+". Je t'envoie la photo du ticket et du compteur.")}</details>`+
+  `<h3>Mes rendez-vous</h3>`+gaz+ch(o,'rf','Combien de faits ?','Seulement ceux terminés, rapport envoyé')+`<div class="pt" style="display:block"><b>Pas faits ou pas finis</b><span>Le nom du client et la raison : absent, manque de temps, pièce manquante…</span><textarea data-m="rn" rows="3" maxlength="400" aria-label="Rendez-vous pas faits et raison" placeholder="Martin : client absent">${esc(o.rn||'')}</textarea></div>`;
+const JR=[
+ {t:'Pointage',h:"Mes heures du jour",b:"Quatre fois par jour, au moment même. J'appuie, l'heure s'enregistre.",l:[],x:()=>{const k=jour(),o=P[k]||{},t=tot(o),av=Object.keys(P).filter(x=>x!==k&&!P[x].s).sort().reverse().slice(0,7);
+  return PT.map(x=>(x[0]==='f'?`<button type="button" class="c" data-h="c" aria-pressed="${!!o.c}"><i></i><span><b>Le camion est à jour pour demain</b><span>Rangé, propre, sans affaires perso, matériel rechargé, gazole et AdBlue vérifiés</span></span></button>`:'')+`<div class="pt"><div><b>${x[1]}</b><span>${x[2]}</span></div>${o[x[0]]?`<input type="time" aria-label="${x[1]}" data-m="${x[0]}" value="${o[x[0]]}">`:`<button type="button" class="go" data-h="${x[0]}" ${x[0]==='f'&&!o.c?'disabled':''}>Pointer</button>`}</div>`).join('')+
+  (t==='ordre'?`<div class="stop"><b>Une heure n'est pas dans l'ordre</b><p>Vérifie les quatre heures et corrige celle qui est fausse.</p></div>`:t?`<div class="tot">Travaillé aujourd'hui<strong>${t}</strong>La pause de midi est enlevée.</div>`:'')+
+  (P[k]?cam(P[k])+`<h3>Mon repas</h3><div class="pt"><div><b>Mon repas de midi</b><span>Montant du ticket en euros. Remboursé jusqu'à 12 €</span></div><input type="text" inputmode="decimal" maxlength="6" aria-label="Montant du repas en euros" data-m="e" value="${esc(o.e||'')}" placeholder="0,00"></div>`+envoi(k)+`<p class="why" style="margin-top:10px">Vérifie tout au-dessus d'abord. Une seule fois, le soir. Sans réseau, ça part tout seul plus tard.${o.s?' <b>'+(APC.heures(k)?'En attente de réseau.':'Envoyé à '+hh(o.s)+'.')+'</b>':''}</p>`+plan(sms('Envoyer par WhatsApp',recap(k)+(o.e?'\nRepas : '+o.e+' €':''))):'')+`<p class="why" style="margin-top:12px">Oublié de pointer ? Appuie, puis touche l'heure pour la corriger. Gabriel verra que l'heure a été corrigée.</p>`+
+  (av.length?`<h3>Jours pas encore envoyés</h3>`+av.map(x=>`<div class="niv"><b>${esc(fr(x))}</b> <em>${tot(P[x])&&tot(P[x])!=='ordre'?tot(P[x]):'incomplet'}</em><p class="why">${PT.map(y=>hh(P[x][y[0]])).join(' · ')}</p>${envoi(x).replace('Envoyer mes heures','Envoyer ce jour')}</div>`).join(''):'')}},
+ {t:'Mes heures',h:"Où j'en suis",b:"Tout ce que j'ai pointé reste ici, sur mon téléphone.",l:[],x:()=>{
+  const W={},mi=o=>{const t=tot(o);return t&&t!=='ordre'?+t.split('h')[0]*60+ +t.split('h')[1]:0},hm=m=>Math.floor(m/60)+'h'+String(m%60).padStart(2,'0'),eu=o=>Math.min(12,parseFloat((o.e||'0').replace(',','.'))||0),pe=n=>n.toFixed(2).replace('.',',')+' €',
+   lun=k=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},
+   ks=Object.keys(P).sort().reverse(),cur=lun(jour()),mo=jour().slice(0,7);
+  ks.forEach(k=>(W[lun(k)]=W[lun(k)]||[]).push(k));
+  const som=L=>(L||[]).reduce((a,k)=>a+mi(P[k]),0),c=som(W[cur]),m=ks.filter(k=>k.startsWith(mo)),rep=m.reduce((a,k)=>a+eu(P[k]),0);
+  return`<div class="tot">Cette semaine<strong>${hm(c)}</strong>${c>2100?hm(c-2100)+' au-dessus de 35 h':c?'Il reste '+hm(2100-c)+' pour arriver à 35 h':'Rien de pointé pour le moment'}<div class="bar"><i style="width:${Math.min(100,c/21)}%"></i></div></div><table class="prix"><tbody><tr><td>Heures de ce mois</td><td>${hm(som(m))}</td></tr><tr><td>Jours pointés ce mois</td><td>${m.length}</td></tr><tr><td>Kilomètres ce mois</td><td>${m.reduce((a,k)=>a+Math.max(0,kmj(P[k])),0)} km</td></tr><tr><td>Rendez-vous faits ce mois</td><td>${m.reduce((a,k)=>a+nb(P[k].rf),0)}</td></tr><tr><td>Repas à me rembourser ce mois</td><td>${pe(rep)}</td></tr></tbody></table>`+
+  Object.keys(W).map(w=>`<h3>Semaine du ${new Date(w+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} : ${hm(som(W[w]))}</h3>`+W[w].map(k=>{const o=P[k],t=tot(o);return`<div class="niv"><b>${esc(fr(k))}</b> <em>${t&&t!=='ordre'?t:'incomplet'}</em><p class="why">${PT.map(y=>hh(o[y[0]])).join(' · ')}${o.e?' · repas '+esc(o.e)+' €':''}</p><p class="why">${o.s?''+(APC.heures(k)?'En attente de réseau':'Envoyé à '+hh(o.s)):'<b style="color:var(--red)">Pas encore envoyé</b>'}</p></div>`}).join('')).join('')+`<p class="why" style="margin-top:16px">Pour changer ou envoyer une journée, va dans « Pointage ». Une différence avec Gabriel ? On en parle ensemble.</p>`}},
+ {t:'Déroulé',h:"Une journée type",b:"Le planning Gazoleen donne les vrais horaires. Ceci est le rythme à garder.",l:[],x:()=>`<ul class="jr">${DJ.map(d=>`<li class="${d[3]?'pa':''}"><time>${d[0]}</time><div><b>${esc(d[1])}</b><span>${esc(d[2])}</span></div></li>`).join('')}</ul><h3>Pour tenir toute l'année</h3><ul class="rep">${['Je bois régulièrement, surtout en toiture et en été.','Je porte à deux ce qui est lourd : groupe, ballon, chaudière.','Je ne réponds pas au téléphone en conduisant : je m\'arrête.','Je ne saute pas ma pause pour rattraper un retard : je préviens Gabriel.','Je dis quand je suis fatigué. Un accident coûte plus cher qu\'un retard.'].map(x=>`<li>${x}</li>`).join('')}</ul>`},
+ {t:'Matin',h:'Chaque matin',b:"Dix minutes, tous les jours, avant de démarrer.",x:()=>sms("Prévenir pour le gazole","Bonjour Gabriel, il faut faire le plein de gazole du camion. Kilométrage : ")+sms("Prévenir pour l'AdBlue","Bonjour Gabriel, le camion demande de l'AdBlue. Message affiché : ")+`<div class="stop"><b>Ne mélange jamais les deux</b><p>L'AdBlue va dans le bouchon bleu, jamais dans le réservoir de gazole. Si tu t'es trompé, ne démarre pas et appelle Gabriel.</p></div>`,l:[
+  ['Je suis propre sur moi',"Douche, mains et ongles propres, tous les jours"],
+  ['Tenue APC ESCACHE propre',"T-shirt et veste de l'entreprise, pantalon propre, chaussures de sécurité. Un t-shirt de rechange dans le camion"],
+  ['Tour du camion',"Pneus, feux, pare-brise, rien qui traîne au sol"],
+  ['Tableau de bord',"Aucun voyant allumé"],
+  ['Gazole : je regarde la jauge',"Dès qu'il reste un quart de réservoir, je préviens Gabriel"],
+  ['AdBlue : je regarde le message au tableau de bord',"Au premier message, je préviens Gabriel le jour même. Réservoir vide, le camion ne redémarre plus"],
+  ['Mes rendez-vous ouverts dans Gazoleen',"Ordre, adresses, téléphones, notes des clients"],
+  ['Matériel et produits chargés',"Escabeau, bâche, seau, pulvérisateur, nettoyant clim, aspirateur, chiffons"],
+  ['Protections',"Gants, lunettes, chaussons pour chez le client"],
+  ['Téléphone chargé'],
+  ["En retard ? J'appelle le client avant l'heure","« Bonjour, Eros d'APC ESCACHE, j'arrive avec 15 minutes de retard. »"]]},
+ {t:'Repas',h:"Je mange, on me rembourse",b:"Je paie avec ma carte bleue, puis j'envoie le ticket à Gabriel.",a:()=>`<div class="tot">Remboursé jusqu'à<strong>12 € par personne</strong>Au-dessus, la différence est pour moi.</div>`,l:[
+  ['Je paie avec ma carte bleue'],
+  ['Je demande le ticket détaillé',"On doit lire le restaurant, la date, ce que j'ai mangé et le prix. Le ticket de carte bleue seul ne suffit pas"],
+  ['Je prends le ticket en photo tout de suite',"Bien à plat, tout lisible"],
+  ['J\'envoie la photo le jour même',"Avec le bouton juste en dessous"],
+  ['J\'écris le montant dans « Pointage »'],
+  ['Si on est plusieurs, j\'écris les prénoms',"12 € maximum chacun"],
+  ['Je garde le ticket papier',"Jusqu'au remboursement"]],x:()=>{const d=new Date().toLocaleDateString('fr-FR');return sms("Envoyer la photo du ticket à Gabriel","Bonjour Gabriel, ticket de repas du "+d+".\nPersonnes : Eros\nMontant : ")+`<p class="why" style="margin-top:10px">WhatsApp s'ouvre avec le message déjà écrit : complète le montant, envoie, puis ajoute la photo du ticket dans la même discussion.</p><div class="stop"><b>Pas de ticket détaillé, pas de remboursement</b><p>Ticket perdu ? Retourne en demander un double le jour même.</p></div>`}},
+ {t:'Achats',h:"Je vais chez un fournisseur",b:"Jamais sans l'accord de Gabriel, jamais sans bon de livraison.",l:[
+  ['Je vérifie d\'abord dans le camion et au dépôt'],
+  ['Je demande l\'accord à Gabriel',"Référence, quantité, nom du client et photo de la pièce"],
+  ['J\'attends son oui',"Sans réponse, je n'achète pas"],
+  ['Je fais mettre sur le compte APC ESCACHE',"Avec le nom du client en référence"],
+  ['Je contrôle au comptoir, avant de signer',"Référence, quantité, état : chaque ligne du bon doit correspondre"],
+  ['Il manque quelque chose ? Je le fais écrire sur le bon'],
+  ['Je signe avec mon nom lisible'],
+  ['J\'envoie la photo du bon tout de suite',"Toutes les pages"],
+  ['Je rends le bon papier le soir même'],
+  ['Pièce en trop : je la rapporte',"Et je donne le bon de retour à Gabriel"]],x:()=>sms("Demander l'accord à Gabriel","Bonjour Gabriel, j'ai besoin d'une pièce.\nFournisseur : \nRéférence : \nQuantité : \nClient : \nTu es d'accord ?")+sms("Envoyer le bon de livraison","Bon de livraison du "+new Date().toLocaleDateString('fr-FR')+".\nFournisseur : \nClient : ")+`<h3>Où je peux aller</h3>${FO.map(f=>`<div class="niv"><b>${esc(f[0])}</b><p class="why">${esc(f[1])}</p></div>`).join('')}<div class="stop"><b>Je n'achète jamais</b><ul><li>Du gaz de clim</li><li>Quelque chose pour moi ou pour un ami sur le compte de l'entreprise</li><li>Dans un autre magasin, sans que Gabriel l'ait dit</li></ul></div><p class="why" style="margin-top:14px">Les pièces détachées commandées sur internet, c'est Gabriel qui s'en occupe.</p>`},
+ {t:'Soir',h:'Chaque soir',b:"Dix minutes, pour que demain démarre bien.",l:[
+  ['Tous mes rapports sont envoyés',"Dans Gazoleen, tous mes rendez-vous faits sont dans « Terminé »"],
+  ['Pas de pastille rouge sur « Synchro »',"S'il y en a une, un rapport est resté dans le téléphone : je vais dans Synchro et j'appuie sur le rond bleu"],
+  ['Rendez-vous de demain vérifiés',"Page « Demain » juste à côté"],
+  ['Chèques remis à Gabriel'],
+  ['Bons de livraison papier remis à Gabriel',"Tous, même pour une petite pièce"],
+  ['Ticket du repas envoyé en photo'],
+  ['Déchets sortis, camion balayé, outils rangés'],
+  ['Je ne prends pas le camion pour un dressing',"Vêtements, chaussures et affaires perso rentrent avec moi. Je laisse seulement un t-shirt APC ESCACHE propre de rechange"],
+  ['Produits et pièces manquants signalés'],
+  ['Gazole et AdBlue vérifiés pour demain',"S'il en manque, je préviens Gabriel ce soir, pas demain matin"],
+  ['Kilomètres et rendez-vous remplis',"Page « Pointage » : compteur du soir, rendez-vous faits et pas faits"],
+  ['Si j\'ai fait le plein',"Litres, montant et compteur dans « Pointage », avec la photo du ticket"],
+  ['Tenue propre prête pour demain'],
+  ['Dégât, perte ou panne signalé le jour même'],
+  ['Mes quatre pointages sont faits et envoyés',"Page « Pointage » : arrivée, pause, reprise, fin"],
+  ['Camion fermé à clé, aucun outil visible']]},
+ {t:'Demain',h:"La veille, je vérifie mes rendez-vous",b:"Tous les soirs, dans Gazoleen, avant de quitter le travail.",l:[
+  ['J\'ouvre tous les rendez-vous de demain',"Un par un, avec les notes pour le technicien"],
+  ['Adresse et téléphone sont complets',"Rue, numéro, ville, code ou étage si besoin"],
+  ['Je comprends ce qu\'il y a à faire',"Le type d'intervention correspond à la note"],
+  ['Le nombre d\'unités et le prix sont cohérents',"3 clims, 3 unités dans les prestations, ou « SOUS CONTRAT »"],
+  ['Les horaires tiennent',"Pas deux clients à la même heure, assez de temps pour la route"],
+  ['Je sais faire ce travail seul',"Gaz, fioul, pompe à chaleur ou gainable : c'est avec Gabriel"],
+  ['J\'ai le matériel et les pièces',"Sinon je le signale ce soir"],
+  ['Un doute ? Je préviens tout de suite',"Le secrétariat, Gabriel, ou les deux"]],x:()=>gaz+`<div class="stop"><b>Je ne corrige rien tout seul</b><p>Je ne déplace pas un rendez-vous et je n'appelle pas le client pour changer l'heure. Je préviens, et j'attends la réponse.</p></div><a class="sms" href="tel:+33423100100">Secrétariat : 04 23 100 100</a>`+sms("Prévenir Gabriel","Bonjour Gabriel, j'ai un doute sur un rendez-vous de demain.\nClient : \nHeure : \nCe qui ne va pas : ")+`<p class="why" style="margin-top:10px">Secrétariat : 04 23 100 100. S'il est fermé, je préviens Gabriel.</p>`},
+ {t:'Jour 1',n:"Je regarde et je note",b:"But du jour : connaître le camion, Gazoleen et le déroulé complet d'un entretien.",l:[
+  ['Je fais le tour du camion avec Gabriel',"Chaque chose a une place : je la retiens"],
+  ["Je me connecte à Gazoleen","J'ouvre un rendez-vous, je trouve l'adresse et la note du client"],
+  ['Je regarde Gabriel faire un entretien clim en entier',"Je suis en même temps l'onglet « Clim »"],
+  ["C'est moi qui prends toutes les photos","Avant, plaque, après"],
+  ['On remplit le rapport ensemble'],
+  ['Je pose toutes mes questions',"Il n'y en a pas de bête"]]},
+ {t:'Jour 2',n:"Je fais, Gabriel m'aide",b:"But du jour : nettoyer une clim de mes mains, dans le bon ordre.",l:[
+  ['Je prépare le camion seul',"Gabriel vérifie avant de partir"],
+  ['Je me présente au client'],
+  ['Je protège, je coupe le courant, je nettoie',"Gabriel est à côté"],
+  ["Je teste l'évacuation et je note les températures"],
+  ['Je remplis le rapport',"Gabriel le relit avant l'envoi"],
+  ['Je regarde Gabriel gérer le règlement'],
+  ["J'apprends les prix de base","Onglet « Prix »"],
+  ['Je passe chez un fournisseur avec Gabriel',"Je contrôle la marchandise et le bon de livraison avec lui"]]},
+ {t:'Jour 3',n:"Je fais, Gabriel contrôle",b:"But du jour : une intervention complète, règlement compris.",l:[
+  ['Je mène un entretien du bonjour au départ',"Gabriel ne parle que si c'est nécessaire"],
+  ['Je compte les unités et je vérifie le prix',"2 unités, 2 lignes dans Gazoleen"],
+  ['Je gère le règlement devant Gabriel'],
+  ['Je fais signer et j\'envoie le rapport'],
+  ["J'explique au client ce que j'ai fait","Photos avant et après à l'appui"],
+  ['Gabriel me dit un point fort et un point à revoir']]},
+ {t:'Jour 4',n:"Je mène la journée",b:"But du jour : gérer mon temps et la route.",l:[
+  ["Je lis toute la tournée le matin","Je repère les trajets et les clients à prévenir"],
+  ["J'appelle un client avant d'arriver"],
+  ['Je fais deux entretiens clim',"Compte 45 minutes par unité"],
+  ['Chaque rapport part avant de quitter le client',"Jamais le soir de mémoire"],
+  ["Je décide seul quand il faut appeler Gabriel","Onglet « J'appelle »"],
+  ['Le camion est aussi propre le soir que le matin']]},
+ {t:'Jour 5',n:"Je fais seul, on fait le bilan",b:"But du jour : prouver ce que je sais faire.",l:[
+  ['Je fais un entretien clim sans aide du début à la fin'],
+  ['Gabriel relit mes rapports de la semaine'],
+  ['On regarde ensemble l\'onglet « Jeu »'],
+  ['Je dis ce qui me met encore en difficulté'],
+  ["On fixe la suite","Ce que je fais seul, et ce que je refais avec Gabriel"]]}];
+const DJ=[['7h30','Arrivée au dépôt, je pointe',"Puis camion vérifié, tournée lue, matériel chargé"],['8h','Premier rendez-vous',"Le plus long ou le plus physique se fait le matin"],['10h','Petite pause',"Dix minutes entre deux clients, de l'eau"],['12h','Je pointe, puis repas',"Une vraie pause d'1h30, assis, téléphone posé",1],['13h30','Je pointe ma reprise',"Rendez-vous de l'après-midi. Je préviens le client si je suis en retard"],['15h30','Fournisseur si besoin',"Avec l'accord de Gabriel"],['15h45','Retour et rangement',"Camion propre, bons et chèques remis"],['16h','Camion à jour, je pointe la fin',"Si un rendez-vous finit plus tard, je pointe l'heure réelle"]];
+const FO=[['CEDEO, Salon',"Plomberie, chauffage, sanitaire. 7h30 à 12h, 13h30 à 17h"],['PUM Plastiques, Salon',"Tubes et raccords PVC, évacuation"],['Sonepar, Salon',"Climatisation et électricité"],['SCS',"Climatisation et chauffage"],['Point P',"Matériaux : ciment, plâtre, fixations"]];
+const sms=(t,m)=>`<a class="sms" target="_blank" rel="noopener" href="https://wa.me/33625572303?text=${encodeURIComponent(m)}">${esc(t)}</a><button type="button" class="sec cp" data-msg="${esc(m).replace(/"/g,'&quot;')}">Copier le message</button>`;
+const PX=[['Ce que je fais',[['Entretien clim, première unité',109],['Entretien clim, chaque unité en plus',109]]],
+ ['Avec Gabriel',[['Entretien clim gainable',229],['Entretien chaudière gaz',125],['Entretien chaudière fioul',199],['Entretien pompe à chaleur air/eau',249],['Entretien chauffe-eau thermodynamique',159],['Ramonage cheminée, insert ou poêle à bois',75],['Entretien et ramonage poêle à granulés',119],['Dépannage, une heure',110]]]];
+const plein=(e,i)=>e.l.every((_,j)=>S.c[i+'-'+j])&&(!e.p||S.p);
+const DEM=["Je nettoie une clim sans aide","Je remplis un rapport complet","Je gère le règlement","Je mène une intervention du début à la fin"];
+// Compteur tenu par Gabriel : le téléphone ne peut pas le changer.
+APC.garde('eros');const JEU={prenom:'Eros',...APC.vue().techs.eros};
+const DEMO=false;if(!DEMO)Q=JEU.q;
+let G=DEMO?lire('jeu-f',JEU.f):JEU.f,BG=DEMO?lire('jeu-b',{}):JEU.b,VU=lire('jeu-vu',0),EV=lire('jeu-eq',0),AID=false;
+let AV={peau:'#f0c19a',cheveux:'#3b2416',coupe:'court',haut:'#c8102e',eq:{},...lire('avatar',{})};
+const I={clim:'<rect x="5" y="12" width="44" height="19" rx="5"/><path d="M11 25h32M15 38c0 5-4 5-4 10M27 38v10M39 38c0 5 4 5 4 10"/>',gaz:'<path d="M27 4c3 9 14 13 14 27a14 14 0 0 1-28 0c0-6 4-9 5-14 4 2 5 5 5 8 4-5 6-12 4-21z"/><path d="M27 45c-4 0-6-3-6-6 0-4 4-5 6-10 2 5 6 6 6 10 0 3-2 6-6 6z"/>',fioul:'<path d="M27 5c8 12 15 19 15 28a15 15 0 0 1-30 0C12 24 19 17 27 5z"/><path d="M20 34a8 8 0 0 0 7 8"/>',dep:'<path d="M37 7a12 12 0 0 0-14 16L8 38a6 6 0 0 0 8 8l15-15A12 12 0 0 0 47 17l-8 7-8-2-2-8z"/>'};
+const ico=k=>`<svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const MO=[
+ {k:'clim',t:'Entretien clim',o:20,p:10,c:'#1f6fc9',d:'Facile',g:'Équipier',x:"On commence cool. Des filtres, un bon nettoyage, un client content."},
+ {k:'gaz',t:'Chaudière gaz',o:12,p:20,c:'#0f8a5f',d:'Sérieux',g:'Technicien',x:"On monte d'un cran. Toujours avec Gabriel, on ne rigole pas avec le gaz."},
+ {k:'fioul',t:'Chaudière fioul',o:10,p:30,c:'#c2410c',d:'Expert',g:'Expert',x:"Ça sent, ça tache, et ça se mérite. Gicleur, réglages, combustion."},
+ {k:'dep',t:'Dépannage clim',o:8,p:40,c:'#8b1e5b',d:'Boss final',g:'Technicien opérateur',x:"Clim en panne, client qui a chaud. À toi de trouver pourquoi."}];
+const BO=[['ram','Ramonage'],['poele','Poêle à granulés'],['pac','Pompe à chaleur'],['thermo','Chauffe-eau thermo']];
+const EQ=[
+ {k:'gants',t:'Gants',n:1,s:'<path d="M12 30V14a3 3 0 0 1 6 0v-3a3 3 0 0 1 6 0v3a3 3 0 0 1 6 0v12l4-4a3 3 0 0 1 5 4l-9 14H16z" fill="#ffd34d" stroke="#0b1b33" stroke-width="2"/>'},
+ {k:'lunettes',t:'Lunettes',n:3,s:'<rect x="4" y="16" width="16" height="13" rx="6" fill="#9fd3ff" stroke="#0b1b33" stroke-width="3"/><rect x="24" y="16" width="16" height="13" rx="6" fill="#9fd3ff" stroke="#0b1b33" stroke-width="3"/>'},
+ {k:'casquette',t:'Casquette',n:6,tete:1,s:'<path d="M7 27a15 15 0 0 1 28 0z" fill="#c8102e" stroke="#0b1b33" stroke-width="2"/><path d="M28 27h13v4H28z" fill="#0b1b33"/>'},
+ {k:'ceinture',t:'Ceinture à outils',n:10,s:'<rect x="3" y="15" width="38" height="7" rx="2" fill="#8a5a2b"/><path d="M9 20h11v13H9zM25 20h10v11H25z" fill="#b57a3f" stroke="#0b1b33" stroke-width="1.5"/>'},
+ {k:'cle',t:'Clé géante',n:15,s:'<path d="M31 5a9 9 0 0 0-11 12L6 32a4 4 0 0 0 6 6l14-15A9 9 0 0 0 39 12l-6 5-6-2-1-5z" fill="#b9c6d8" stroke="#0b1b33" stroke-width="2"/>'},
+ {k:'casque',t:'Casque de chef',n:25,tete:1,s:'<path d="M6 29a16 16 0 0 1 32 0z" fill="#ffd34d" stroke="#0b1b33" stroke-width="2"/><path d="M3 29h38v4H3z" fill="#0b1b33"/><path d="M19 13h6v16h-6z" fill="#f0b400"/>'},
+ {k:'cape',t:'Cape',n:35,s:'<path d="M14 6h16l9 32H5z" fill="#8b1e5b" stroke="#0b1b33" stroke-width="2"/>'},
+ {k:'couronne',t:'Couronne',n:50,tete:1,s:'<path d="M6 33 4 13l10 9 8-14 8 14 10-9-2 20z" fill="#ffd34d" stroke="#0b1b33" stroke-width="2"/>'}];
+const total=()=>MO.reduce((a,m)=>a+Math.min(m.o,G[m.k]||0),0),savoir=()=>DEM.filter((_,i)=>[0,1,2].every(j=>Q[i+'-'+j])).length;
+const fait=i=>(G[MO[i].k]||0)>=MO[i].o&&(i<3||savoir()===4),nv=()=>{let i=0;while(i<4&&fait(i))i++;return i},cum=n=>MO.slice(0,n).reduce((a,m)=>a+m.p,0),titre=()=>nv()?MO[nv()-1].g:'Débutant';
+const TOT=MO.reduce((a,m)=>a+m.o,0);
+// explications du livret clim : elles se replient avec l'expérience
+const SUR=/courant|gaz|toit|hauteur|disjoncteur|AdBlue|clé/i,xc=()=>G.clim||0;
+const montre=(x,t)=>x[1]&&(AID||xc()<7||SUR.test(x[0]+x[1])||(xc()<20&&/Rapport|Règlement|client/.test(t)));
+const aide=()=>xc()>=7?`<button type="button" class="sec aide" id="aid" aria-pressed="${AID}">${AID?'Cacher les explications':'Montrer les explications'}</button>`:'';
+const CP={
+ court:'<path d="M58 66c-4-34 18-46 44-46s46 14 40 46c-5-14-12-20-20-22-18 6-42 4-52 2-6 4-9 10-12 20z"/>',
+ boucle:'<g><circle cx="62" cy="54" r="13"/><circle cx="68" cy="38" r="14"/><circle cx="84" cy="28" r="15"/><circle cx="103" cy="25" r="15"/><circle cx="121" cy="31" r="14"/><circle cx="134" cy="44" r="13"/><circle cx="139" cy="58" r="11"/><path d="M64 26h74v28c-12-4-24-6-37-6s-25 2-37 6z"/></g>',
+ meche:'<path d="M57 68c-6-36 18-50 46-50 30 0 46 18 40 50-3-12-7-18-12-22-20 4-40-2-50-14-2 14-14 20-24 36z"/>',
+ pics:'<path d="M58 64 54 38l14 6-2-20 17 11 7-19 13 17 14-15 4 19 17-8-4 19 11 4-7 22c-4-12-10-18-18-20H72c-8 3-11 9-14 10z"/>',
+ rase:'<path opacity=".45" d="M60 60c0-28 18-39 41-39s41 11 41 39c-8-14-20-20-41-20s-33 6-41 20z"/>'};
+let UID=0;
+const perso=(o=AV.eq)=>{const u='t'+(++UID),U=k=>`url(#${u}${k})`,s=AV.peau,h=AV.haut,g=o.gants?'#ffd34d':s,t=o.couronne||o.casque||o.casquette;return`<defs><radialGradient id="${u}p" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#4a1c00" stop-opacity=".36"/></radialGradient>
+<linearGradient id="${u}o" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+<linearGradient id="${u}c" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffcf33"/><stop offset="1" stop-color="#c98500"/></linearGradient>
+<linearGradient id="${u}m" x1="0" x2="1"><stop offset="0" stop-color="#f4f8fd"/><stop offset=".5" stop-color="#aebccf"/><stop offset=".62" stop-color="#e9eff7"/><stop offset="1" stop-color="#76869c"/></linearGradient>
+<pattern id="${u}j" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v4" stroke="#7fa3dc" stroke-width="1" opacity=".45"/></pattern>
+<pattern id="${u}t" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0h1.4v1.4H0z" fill="#000" opacity=".13"/></pattern>
+<pattern id="${u}l" width="7" height="6" patternUnits="userSpaceOnUse"><path d="M0 2q3-2 7 0M1 5q2-1 5 0" stroke="#4e2c10" stroke-width=".8" fill="none" opacity=".6"/></pattern></defs><ellipse cx="100" cy="262" rx="58" ry="8" fill="#0b1b33" opacity=".28"/><g class="co">
+${o.cape?`<path d="M66 134 38 246c20 9 40 2 62-4 22 6 42 13 62 4l-28-112z" fill="#8b1e5b"/><path d="M66 134 38 246c8 4 16 5 24 4l14-112z" fill="#6d1446"/><path d="M134 134l28 112M124 200l12 48M78 200l-14 47" stroke="#4d0b30" stroke-width="3" opacity=".6" fill="none"/>`:''}
+<path d="M74 196h52l3 56h-24l-5-34-5 34H71z" fill="#1d3a6b"/><path d="M74 196h52l3 56h-24l-5-34-5 34H71z" fill="${U('j')}"/><path d="M74 196h52l3 56h-24l-5-34-5 34H71z" fill="${U('o')}"/><path d="M100 198v18M76 206q8 6 13 0M124 206q-8 6-13 0" stroke="#e0a94a" stroke-width="1.4" stroke-dasharray="3 2" fill="none"/><path d="M66 262c0-9 7-13 15-13h16v13zM134 262c0-9-7-13-15-13h-16v13z" fill="#4a3220"/><path d="M66 262h31M103 262h31" stroke="#15100b" stroke-width="5" stroke-linecap="round"/><path d="M83 252h9M108 252h9M82 256h10M108 256h10" stroke="#f0c36a" stroke-width="1.6"/>
+<path d="M66 146c-16 6-22 24-24 46" fill="none" stroke="${h}" stroke-width="19" stroke-linecap="round"/><path d="M42 186v10" stroke="${s}" stroke-width="15" stroke-linecap="round"/><path d="M62 150c-11 6-15 20-17 36" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="204" r="11" fill="${g}"/><circle cx="42" cy="204" r="11" fill="${U('p')}"/>
+<path d="M72 132h56c10 2 14 9 14 18l-8 52H66l-8-52c0-9 4-16 14-18z" fill="${h}"/><path d="M72 132h56c10 2 14 9 14 18l-8 52H66l-8-52c0-9 4-16 14-18z" fill="${U('t')}"/><path d="M72 132h56c10 2 14 9 14 18l-8 52H66l-8-52c0-9 4-16 14-18z" fill="${U('o')}"/><path d="M68 160q4 14 1 28M133 158q-5 16-3 30M82 190q16 5 34-1" stroke="#000" stroke-opacity=".2" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M84 132c3 12 29 12 32 0z" fill="${s}"/>
+<text x="100" y="174" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" font-family="Archivo,sans-serif">APC</text>
+${o.ceinture?`<path d="M65 193h70v11H65z" fill="#8a5a2b"/><path d="M65 193h70v11H65z" fill="${U('l')}"/><path d="M92 192h16v13H92z" fill="${U('g')}" stroke="#7d5200" stroke-width="1"/><path d="M66 201h19v21H66zM116 201h19v18h-19z" fill="#b57a3f"/><path d="M66 201h19v21H66zM116 201h19v18h-19z" fill="${U('l')}" stroke="#5d3814" stroke-width="1.2"/><path d="M71 201v-11M78 201v-8M122 201v-10" stroke="#dbe5f3" stroke-width="4" stroke-linecap="round"/>`:''}
+${o.cle?`<g transform="rotate(18 164 130)"><path d="M158 98h12v66h-12z" fill="${U('m')}" stroke="#5b6b82"/><path d="M152 70c-9 8-9 26 6 32h12c15-6 15-24 6-32v17l-12 6-12-6z" fill="${U('m')}" stroke="#5b6b82"/></g>`:''}
+<path d="M134 146c14 0 22-6 26-22" fill="none" stroke="${h}" stroke-width="19" stroke-linecap="round"/><path d="M160 126l1-8" stroke="${s}" stroke-width="15" stroke-linecap="round"/><circle cx="162" cy="110" r="11" fill="${g}"/><circle cx="162" cy="110" r="11" fill="${U('p')}"/>
+<path d="M88 116h24v20c-6 7-18 7-24 0z" fill="${s}"/><path d="M88 122c8 7 16 7 24 0v7c-8 6-16 6-24 0z" fill="#000" opacity=".12"/>
+<circle cx="57" cy="78" r="9" fill="${s}"/><circle cx="143" cy="78" r="9" fill="${s}"/><path d="M58 66c0-28 18-42 42-42s42 14 42 42c0 34-18 56-42 56S58 100 58 66z" fill="${s}"/><path d="M58 66c0-28 18-42 42-42s42 14 42 42c0 34-18 56-42 56S58 100 58 66z" fill="${U('p')}"/><path d="M55 76q3-4 4 3M145 76q-3-4-4 3" stroke="#7a3a1a" stroke-opacity=".45" stroke-width="2" fill="none"/><ellipse cx="70" cy="94" rx="8" ry="5" fill="#e2503f" opacity=".28"/><ellipse cx="130" cy="94" rx="8" ry="5" fill="#e2503f" opacity=".28"/>
+<g class="ye"><ellipse cx="83" cy="76" rx="8" ry="10" fill="#fff"/><ellipse cx="117" cy="76" rx="8" ry="10" fill="#fff"/><circle cx="84" cy="77" r="5" fill="#0b1b33"/><circle cx="116" cy="77" r="5" fill="#0b1b33"/><circle cx="86" cy="75" r="1.8" fill="#fff"/><circle cx="118" cy="75" r="1.8" fill="#fff"/></g>
+<path d="M74 61q9-6 18 0M108 61q9-6 18 0" fill="none" stroke="${AV.cheveux}" stroke-width="4.5" stroke-linecap="round"/><path d="M98 84q5 5-1 7" fill="none" stroke="#000" opacity=".3" stroke-width="3" stroke-linecap="round"/><path d="M84 98q16 17 32 0z" fill="#fff" stroke="#0b1b33" stroke-width="3" stroke-linejoin="round"/>
+<g fill="${AV.cheveux}" ${t?'clip-path="url(#sous)"':''}>${CP[AV.coupe]||CP.court}</g><g fill="${U('c')}" ${t?'clip-path="url(#sous)"':''}>${CP[AV.coupe]||CP.court}</g>
+${o.lunettes?`<g fill="#9fd3ff" fill-opacity=".45" stroke="#0b1b33" stroke-width="4"><rect x="68" y="64" width="29" height="25" rx="10"/><rect x="103" y="64" width="29" height="25" rx="10"/><path d="M97 74h6M68 74l-10-3M132 74l10-3" fill="none"/></g>`:''}
+${o.couronne?`<path d="M64 46 58 6l22 19L100-4l20 29 22-19-6 40z" fill="${U('g')}" stroke="#9a6500" stroke-width="1.5"/><path d="M64 46h72v9H64z" fill="${U('g')}" stroke="#9a6500"/><circle cx="100" cy="30" r="6" fill="#c8102e"/><circle cx="98" cy="28" r="2" fill="#fff" opacity=".8"/><path d="M76 51h2M88 51h2M100 51h2M112 51h2M124 51h2" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`:o.casque?`<path d="M54 50c0-30 20-42 46-42s46 12 46 42z" fill="${U('g')}"/><path d="M90 9h20v41H90z" fill="#e09a00" opacity=".7"/><path d="M66 36c3-12 10-18 18-21" stroke="#fff" stroke-width="5" opacity=".6" fill="none" stroke-linecap="round"/><path d="M46 48h108v9H46z" fill="#0b1b33"/>`:o.casquette?`<path d="M56 50c0-28 20-38 44-38s44 10 44 38z" fill="#c8102e"/><path d="M56 50c0-28 20-38 44-38s44 10 44 38z" fill="${U('t')}"/><path d="M56 50c0-28 20-38 44-38s44 10 44 38z" fill="${U('c')}"/><path d="M100 12v14M78 18q-8 14-9 30M122 18q8 14 9 30" stroke="#7d0a1c" stroke-width="1.6" fill="none"/><path d="M56 48h88c14 0 24 3 26 9H56z" fill="#8f0c20"/><text x="98" y="41" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Archivo,sans-serif">APC</text>`:''}</g>`};
+const DEF='<defs><clipPath id="sous"><path d="M40 50h120v60H40z"/></clipPath></defs>';
+const scene=()=>`<svg class="scene" viewBox="0 0 360 292" role="img" aria-label="Avatar de ${JEU.prenom}">${DEF}<defs><radialGradient id="sol"><stop offset="0" stop-color="#fff6cf"/><stop offset=".55" stop-color="#ffd34d"/><stop offset="1" stop-color="#ff9d3c"/></radialGradient><linearGradient id="col" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c5fae"/><stop offset="1" stop-color="#0f2d5e"/></linearGradient><pattern id="tui" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 8q6-9 12 0" fill="none" stroke="#7c2c12" stroke-width="1.6" opacity=".75"/><path d="M2 4q4-3 8 0" stroke="#ffb08a" stroke-width="1" fill="none" opacity=".6"/></pattern><pattern id="cre" width="16" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".9" fill="#a9825a" opacity=".5"/><circle cx="11" cy="9" r="1.1" fill="#fff" opacity=".6"/><path d="M8 2l3 1M1 11l3-1" stroke="#a9825a" stroke-width=".7" opacity=".5"/></pattern><pattern id="pav" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h26M0 6h26M6 0v6M19 6v6" stroke="#4a6188" stroke-width="1"/></pattern></defs>
+<circle cx="180" cy="150" r="130" fill="#ffd34d" opacity=".16"/><circle cx="180" cy="150" r="104" fill="url(#sol)"/><g fill="#fff" opacity=".5"><path d="M18 74a11 11 0 0 1 20-6 15 15 0 0 1 28 5 9 9 0 0 1 2 18H22a9 9 0 0 1-4-17z"/><path d="M286 50a9 9 0 0 1 17-4 12 12 0 0 1 22 4 8 8 0 0 1 1 15h-37a8 8 0 0 1-3-15z"/></g>
+<path d="M0 214 60 176l52 30 50-44 66 48 54-40 78 46v90H0z" fill="url(#col)"/><path d="M60 176l12 26 14 4-6 12M162 162l10 28 18 8M282 170l8 22 16 6" stroke="#7fa8e6" stroke-width="2" opacity=".5" fill="none"/>
+<g><path d="M0 236h70v56H0z" fill="#f0d5b0"/><path d="M0 236h70v56H0z" fill="url(#cre)"/><path d="M-8 238 34 212l46 26z" fill="#cc6236"/><path d="M-8 238 34 212l46 26z" fill="url(#tui)"/><path d="M14 250h18v20H14zM42 250h16v20H42z" fill="#1c4f91" stroke="#fff" stroke-width="2"/><path d="M16 268l12-16M44 268l10-14" stroke="#9fd3ff" stroke-width="3" opacity=".6"/></g>
+<g><path d="M276 230h92v62h-92z" fill="#f7e2c4"/><path d="M276 230h92v62h-92z" fill="url(#cre)"/><path d="M264 232l54-32 54 32z" fill="#c2552d"/><path d="M264 232l54-32 54 32z" fill="url(#tui)"/><rect x="290" y="244" width="42" height="25" rx="4" fill="#eef3f9" stroke="#8fa3bd" stroke-width="2"/><circle cx="303" cy="256" r="9" fill="#24456f"/><path d="M303 248v16M295 256h16M298 250l10 12M308 250l-10 12" stroke="#9fd3ff" stroke-width="1.6"/><path d="M317 250h11M317 255h11M317 260h11" stroke="#8fa3bd" stroke-width="2"/><path d="M332 262h12v30" stroke="#e8e8e8" stroke-width="4" fill="none"/></g>
+<path d="M0 278h360v14H0z" fill="#1b2f50"/><path d="M0 278h360v14H0z" fill="url(#pav)"/><g transform="translate(80 18)">${perso()}</g></svg>`;
+const bust=(o)=>`<svg viewBox="0 -6 200 275" aria-hidden="true">${DEF}${perso(o)}</svg>`;
+const conf=D=>{const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:50},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#ffd34d','#ff5a6e','#ffffff','#6fb1ff'][i%4]};animation-delay:${(Math.random()*.9).toFixed(2)}s"></i>`).join('');D.querySelector('.conf')?.remove();D.append(c);setTimeout(()=>c.remove(),4000)};
+const pop=(t,h,b)=>{const D=$('fete');D.innerHTML=`<div class="fh joie">${bust()}<h2 id="ft">${t}</h2></div><div class="fb">${h}<button type="button" class="go" id="ff">${b}</button></div>`;if(!D.open)D.showModal();conf(D)};
+const equipe=k=>{const e=EQ.find(x=>x.k===k);if(e.tete)EQ.forEach(x=>{if(x.tete&&x.k!==k)delete AV.eq[x.k]});AV.eq[k]=1};
+const verif=()=>{const n=nv();if(n>VU){const m=MO[VU],s=MO[VU+1];VU++;ecrire('jeu-vu',VU);
+  pop(`Félicitations ${JEU.prenom} !`,`<p><b>${esc(m.t)} : terminé !</b> Tu viens de passer au niveau supérieur : <b>${esc(m.g)}</b>. Continue comme ça !</p><p class="pr">+ ${m.p} €</p><p>Prime ajoutée à ton prochain salaire.</p>`+(s?`<p class="why">Prochain défi : ${esc(s.t)}, avec ${s.p} € à gagner.</p>`:`<p>Tu as tout fini : <b>${cum(4)} € de primes</b>. Formé, assidu, respecté : c'est toi qui montres le métier aux nouveaux.</p>`),s?'Je relève le défi':'Merci !');return}
+ const L=EQ.filter(e=>e.n<=total()&&e.n>EV);if(L.length){EV=total();ecrire('jeu-eq',EV);L.forEach(e=>equipe(e.k));ecrire('avatar',AV);render();
+  pop('Nouvel équipement !',`<p><b>${L.map(e=>esc(e.t)).join(', ')}</b></p><p class="why">Ton avatar le porte déjà. ${EQ.find(e=>e.n>total())?`Prochain objet à ${EQ.find(e=>e.n>total()).n} interventions réussies.`:'Tu as toute la collection.'}</p>`,'Trop bien')}};
+const TK=()=>[...MO.map(m=>[m.k,m.t]),...BO],ATT=()=>{const L=Object.entries(APC.vue().props).filter(([,p])=>p.etat==='attente').sort((a,b)=>b[1].date.localeCompare(a[1].date));return L.length?`<h3>En attente de Gabriel : ${L.length}</h3>`+L.map(([id,p])=>`<div class="att"><span><b>${esc((TK().find(x=>x[0]===p.k)||[,p.k])[1])}</b><br>${esc(p.client)}</span><button type="button" data-ret="${esc(id)}">Retirer</button></div>`).join(''):''};
+let CK='clim';const declare=()=>{const D=$('fete'),c=$('cl')?.value||'';D.innerHTML=`<div class="fh"><h2 id="ft" style="padding-bottom:16px">J'ai fini une intervention</h2></div><div class="ch"><h3>C'était quoi ?</h3><div class="ks">${TK().map(x=>`<button type="button" data-ck="${x[0]}" aria-pressed="${CK===x[0]}">${esc(x[1])}</button>`).join('')}</div><h3><label for="cl">Nom du client</label></h3><input id="cl" maxlength="40" autocomplete="off" value="${esc(c)}" placeholder="Nom de famille"><p class="why" id="clm" style="margin-top:8px">Rapport envoyé, photos mises, chantier propre ? Alors c'est bon. Gabriel valide.</p><button type="button" class="go" id="clo" style="width:100%;margin-top:14px">Envoyer à Gabriel</button><button type="button" class="sec" id="ff" style="width:100%;margin-top:8px">Fermer</button></div>`;if(!D.open)D.showModal()};
+const chambre=()=>{const D=$('fete'),b=(k,v,x,a)=>`<button type="button" data-av="${k}" data-va="${v}" aria-label="${a||x}" aria-pressed="${AV[k]===v}" ${x?'class="tx"':`style="background:${v}"`}>${x||''}</button>`;
+ D.innerHTML=`<div class="fh">${bust()}<h2 id="ft" style="padding-bottom:12px">Mon avatar</h2></div><div class="ch"><h3>Peau</h3><div class="sw">${[['#fbdcc4','très claire'],['#f0c19a','claire'],['#d79b6c','mate'],['#a86a42','brune'],['#6b4029','foncée']].map(x=>b('peau',x[0],'',x[1])).join('')}</div><h3>Coupe</h3><div class="sw">${[['court','Court'],['meche','Mèche'],['boucle','Bouclé'],['pics','En pics'],['rase','Rasé']].map(x=>b('coupe',x[0],x[1])).join('')}</div><h3>Cheveux</h3><div class="sw">${[['#17120f','noirs'],['#3b2416','bruns'],['#7a4a22','châtains'],['#d9a441','blonds'],['#b5432a','roux']].map(x=>b('cheveux',x[0],'',x[1])).join('')}</div><h3>T-shirt</h3><div class="sw">${[['#c8102e','rouge'],['#1f6fc9','bleu'],['#0b1b33','bleu nuit'],['#0f8a5f','vert'],['#c2410c','orange']].map(x=>b('haut',x[0],'',x[1])).join('')}</div><button type="button" class="go" id="ff" style="width:100%;margin-top:18px">C'est moi</button></div>`;if(!D.open)D.showModal()};
+const ecran=()=>{const n=nv(),m=MO[n],t=total(),pe=EQ.find(e=>e.n>t),o=P[jour()]||{},QJ=[["J'ai pointé mon arrivée",o.a],['Le camion est prêt pour demain',o.c],["J'ai envoyé mes heures",o.s]],qf=QJ.filter(x=>x[1]).length;
+ return`<div class="sc"><h2>${JEU.prenom}</h2><div class="ti">${esc(titre())}</div>${scene()}<div class="xpb"><p>${m?(G[m.k]||0)<m.o?`Encore ${m.o-(G[m.k]||0)} en ${esc(m.t.toLowerCase())} pour gagner ${m.p}\u00a0€`:`Il reste les 4 savoir-faire à valider pour gagner ${m.p}\u00a0€`:'Jeu terminé. Respect.'}</p><div class="xp" role="progressbar" aria-label="Avancement total" aria-valuemin="0" aria-valuemax="${TOT}" aria-valuenow="${t}"><i style="width:${t/TOT*100}%"></i></div><div class="duo"><button type="button" id="cha">Mon avatar</button><button type="button" id="veq">Mon équipement</button></div></div></div>`+
+ (DEMO?`<div class="demo"><b>Boutons d'essai pour Gabriel</b><div><button type="button" class="sec" data-x="1">+ 1 réussie</button><button type="button" class="sec" data-x="n">Finir le défi</button><button type="button" class="sec" data-x="0">Remettre à zéro</button></div></div>`:'')+
+ `<button type="button" class="fini" id="fin1">J'ai fini une intervention</button>${ATT()}<h3>Quêtes du jour : ${qf} sur 3</h3>${QJ.map(x=>`<div class="q ${x[1]?'f':''}"><i>✓</i>${x[0]}</div>`).join('')}
+ <h3>Mes défis</h3><div class="carte">${MO.map((z,i)=>{const f=Math.min(z.o,G[z.k]||0),ok=i<n;return`<div class="m ${ok?'ok':i===n?'ici':'no'}"><div class="md" style="background:${z.c}">${ico(z.k)}</div><div><h3>${esc(z.t)}</h3><span class="dif" style="color:light-dark(${z.c},#ffd34d)">${ok?'Terminé':esc(z.d)}</span><p>${esc(z.x)}</p><div class="l"><span>${f} sur ${z.o}</span><span>${z.p} €${ok?' gagnés':''}</span></div><div class="jg"><i style="width:${f/z.o*100}%;background:${ok?'#f0b400':z.c}"></i></div>${i>n?`<p>S'ouvre après : ${esc(MO[i-1].t.toLowerCase())}.${f?' Ce qui est fait compte déjà.':''}</p>`:''}</div></div>`}).join('')}</div>
+ <table class="prix"><tbody><tr><td>Interventions réussies</td><td>${t} sur ${TOT}</td></tr><tr><td>Primes gagnées</td><td>${cum(n)} € sur ${cum(4)} €</td></tr></tbody></table>
+ <h3 id="eqp">Mon équipement</h3><p class="why">${pe?`Prochain objet : ${esc(pe.t.toLowerCase())}, encore ${pe.n-t}.`:'Collection complète.'} Touche un objet gagné pour le mettre ou l'enlever.</p><div class="gr">${EQ.map(e=>e.n<=t?`<button type="button" data-eq="${e.k}" aria-pressed="${!!AV.eq[e.k]}"><svg viewBox="0 0 44 44" aria-hidden="true">${e.s}</svg>${esc(e.t)}</button>`:`<div class="v"><svg viewBox="0 0 44 44" aria-hidden="true">${e.s}</svg>${esc(e.t)}<br>à ${e.n}</div>`).join('')}</div>
+ <h3>Badges bonus</h3><p class="why">Un badge à la première réussite, avec Gabriel.</p><div class="gr">${BO.map(x=>`<div class="${BG[x[0]]?'':'v'}"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 26 9 42l9-4 5 5 3-14M30 26l5 16-9-4" fill="#1f6fc9"/><circle cx="22" cy="17" r="15" fill="#ffd34d"/><path d="m22 8 3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z" fill="#0b1b33"/></svg>${x[1]}</div>`).join('')}</div>
+ <h3>Ce que je sais faire</h3><p class="why">Il faut les quatre pour battre le boss final. Gabriel valide chaque fois réussie seul, sans correction.</p>${DEM.map((d,i)=>{const k=[0,1,2].filter(j=>Q[i+'-'+j]).length;return`<div class="niv"><b>${esc(d)}</b> ${k===3?'<em>Validé</em>':''}<div>${[0,1,2].map(j=>`<button type="button" data-q="${i}-${j}" ${DEMO?'':'disabled'} aria-pressed="${!!Q[i+'-'+j]}">${j+1}<sup>${j?'e':'re'}</sup> fois</button>`).join('')}</div></div>`}).join('')}
+ <h3>Les règles du jeu</h3><ul class="rep"><li><b>Réussie</b> : travail fini et testé, rapport envoyé avec les photos, chantier propre, client qui ne rappelle pas pour un oubli.</li><li>Seul ou avec Gabriel, ça compte. C'est lui qui valide.</li><li>Une ratée ne compte pas, mais je ne perds jamais ce que j'ai gagné.</li><li>Aller vite ne rapporte rien. Appeler dans le doute ne fait rien perdre.</li></ul>
+ <div class="stop"><b>Un défi ouvert n'est pas une autorisation</b><p>Gaz, fioul et dépannage se font avec Gabriel tant qu'il ne m'a pas dit le contraire. Le gaz de la clim, je n'y touche jamais sans attestation.</p></div>`};
+const URG=[["Odeur de gaz","N'allume rien, n'éteins rien, pas de téléphone à l'intérieur. Ouvre les fenêtres, ferme le robinet de gaz si tu peux, fais sortir tout le monde. Dehors, appelle l'urgence gaz.",'0800473333','0 800 47 33 33'],["Blessure, malaise, brûlure, choc électrique","Coupe le courant avant de toucher la personne. Appelle les secours, puis Gabriel.",'112','112']];
+const APP=["Le circuit de gaz de la clim est à ouvrir, ou tu vois de l'huile ou du givre sur les tuyaux","Le disjoncteur saute ou ça sent le brûlé","La clim affiche un code d'erreur ou ne redémarre pas","Quelque chose est cassé, même si ce n'est pas toi","Il faut monter sur un toit ou travailler en hauteur sans protection","Le client demande un prix, une remise ou des travaux en plus","Le client conteste, s'énerve ou veut payer en espèces","Le client te demande de regarder sa chaudière"];
+function render(){const E=etapes();S.e=Math.min(S.e,E.length-1);ecrire('clim2',S);ecrire('onglet2',T);
+ $('h1').textContent={jour:'Ma journée',jours:'Mes premiers jours',faire:'Entretien clim',prix:'Les prix',appel:"J'appelle",niveau:'Mon jeu'}[T];document.querySelector('header').hidden=T==='niveau';$('hp').textContent={jour:'Du départ au retour, avec une vraie pause au milieu.',jours:'Bienvenue Eros. Un jour après l\'autre, une étape après l\'autre.',faire:"Suis les étapes dans l'ordre et coche au fur et à mesure.",prix:'Tous les prix sont TTC.',appel:'Au moindre doute, je m\'arrête.',niveau:'On les remplit ensemble.'}[T];$('nbz').hidden=T!=='faire'&&T!=='prix';
+ $('nb').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===S.n}">${n}</button>`).join(' ');
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.t===T?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('bas').hidden=T!=='faire';
+ if(T==='jours'||T==='jour'){const L=JR.map((x,j)=>[x,j]).filter(x=>!x[0].n===(T==='jour'));if(!L.some(x=>x[1]===J.p[T]))J.p[T]=L[0][1];const n=J.p[T],d=JR[n];$('v').innerHTML=`<div class="st" role="group" aria-label="Pages">${L.map(([x,j])=>`<button type="button" data-j="${j}" class="${x.l.length&&x.l.every((_,k)=>J.c[j+'-'+k])?'ok':''}" ${j===n?'aria-current="step"':''}>${esc(x.t)}</button>`).join('')}</div><h2>${esc(d.n?d.t+' : '+d.n[0].toLowerCase()+d.n.slice(1):d.h)}</h2><p class="${d.n?'but':'why'}">${esc(d.b)}</p>`+(d.a?d.a():'')+(d.l.length&&!d.n?aide():'')+d.l.map((x,k)=>`<button type="button" class="c" data-k="${n}-${k}" aria-pressed="${!!J.c[n+'-'+k]}"><i></i><span><b>${esc(x[0])}</b>${(d.n?x[1]:montre(x,d.t))?`<span>${esc(x[1])}</span>`:''}</span></button>`).join('')+(d.x?d.x():'')+(d.l.length?`<p style="margin-top:18px"><button type="button" class="sec" id="rj">${d.n?'Décocher ce jour':'Tout décocher'}</button></p>`:'');document.querySelector('.st [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});return}
+ if(T==='prix'){$('v').innerHTML=`<h2>Combien je demande ?</h2><div class="tot">${S.n} unité${S.n>1?'s':''} intérieure${S.n>1?'s':''} × 109 €<strong>${S.n*109} €</strong>Change le nombre d'unités en haut.</div><div class="stop"><b>Le prix du rendez-vous passe toujours avant</b><p>Si Gazoleen affiche un autre montant, c'est celui-là que je demande. S'il manque une unité, je l'ajoute avant de faire payer.</p></div>`+PX.map(g=>`<h3>${esc(g[0])}</h3><table class="prix"><tbody>${g[1].map(x=>`<tr><td>${esc(x[0])}</td><td>${x[1]} €</td></tr>`).join('')}</tbody></table>`).join('')+`<h3>Le client est sous contrat</h3><p>La visite est comprise : je demande 0 €. Dans Gazoleen, la prestation commence par « SOUS CONTRAT ».</p><h3>Le client demande autre chose</h3><p>Une remise, une réparation, un devis : je ne donne aucun prix. Je réponds : « Je transmets à M. Escache, il vous envoie un devis. »</p>`;return}
+ if(T==='appel'){$('v').innerHTML=`<h2>Je m'arrête et j'appelle Gabriel si…</h2><p class="why">Appeler n'est jamais une faute. Continuer dans le doute, si.</p><div class="stop"><ul>${APP.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div><a class="tel" href="tel:+33625572303">Appeler Gabriel : 06 25 57 23 03</a><p class="why" style="margin-top:8px">Si le bouton ne s'ouvre pas, compose le numéro à la main.</p><h3>Pas d'initiative douteuse</h3><p>Si je me demande « est-ce que j'ai le droit ? », je n'y vais pas : j'appelle d'abord.</p><ul class="rep" style="margin-top:10px"><li>Je ne bricole pas une réparation provisoire.</li><li>Je ne démonte rien qui n'est pas prévu.</li><li>Je ne promets rien au client : ni date, ni prix, ni geste.</li><li>Je ne fais aucun travail à côté chez un client.</li><li>Je n'utilise pas le camion pour autre chose que le travail.</li><li>Si je me trompe, je le dis tout de suite.</li></ul><h3>S'il ne répond pas</h3><ol class="rep"><li>Coupe la clim au disjoncteur et ne démonte plus rien.</li><li>Envoie-lui un message avec une photo du problème.</li><li>Appelle le bureau : <a href="tel:+33423100100" style="color:inherit;font-weight:700">04 23 100 100</a>.</li><li>Dis au client : « Je fais vérifier ce point par M. Escache, il vous rappelle aujourd'hui. »</li><li>Range et va au rendez-vous suivant. Ne tente pas de réparer.</li></ol><h3>Urgence : je n'attends pas</h3>${URG.map(u=>`<div class="niv"><b>${esc(u[0])}</b><p>${esc(u[1])}</p><a class="tel" style="margin-top:10px" href="tel:${u[2]}">Appeler le ${u[3]}</a></div>`).join('')}`;return}
+ if(T==='niveau'){$('v').innerHTML=ecran();return}
+ const e=E[S.e],i=S.e;
+ $('v').innerHTML=`<div class="st" role="group" aria-label="Étapes">${E.map((x,j)=>`<button type="button" data-e="${j}" class="${plein(x,j)?'ok':''}" ${j===i?'aria-current="step"':''}>${esc(x.t)}</button>`).join('')}</div><h2>${esc(e.t)}</h2><p class="why">${esc(e.d)}</p>`+
+ (e.p?`<div class="tot">${S.n} unité${S.n>1?'s':''} × 109 €<strong>${S.n*109} € TTC</strong>0 € si le client est sous contrat ou a déjà réglé.</div><div class="pay">${Object.keys(PAY).map(k=>`<button type="button" data-p="${k}" aria-pressed="${S.p===k}">${esc(PAY[k][0])}</button>`).join('')}</div>${S.p?`<ol class="rep">${PAY[S.p][1].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}`:'')+aide()+
+ e.l.map((x,j)=>`<button type="button" class="c" data-c="${i}-${j}" aria-pressed="${!!S.c[i+'-'+j]}"><i></i><span><b>${esc(x[0])}</b>${montre(x,e.t)?`<span>${esc(x[1])}</span>`:''}</span></button>`).join('')+
+ (e.r?gaz+`<h3>Si c'est un dépannage</h3><p>Je prends « Dépannage » et je remplis :</p><ul class="rep"><li><b>Intervention sur</b> : le bon appareil.</li><li><b>Panne constatée</b> : ce que j'ai vu, pas ce que le client pense.</li><li><b>Ce qui a été fait</b>, et les pièces remplacées.</li><li><b>Résultat</b> : réparé et testé, réparation provisoire, pièce à commander ou devis à faire. Je choisis la vérité, même si ce n'est pas fini.</li><li><b>Photos</b> avant et après, nettes et bien éclairées.</li></ul><p>Pièce à commander, devis à faire ou réparation provisoire : j'appelle Gabriel avant de partir.</p><h3>Exemple de ce que j'écris</h3><p class="rep">Entretien complet de l'unité intérieure et du groupe extérieur. Filtres et échangeur nettoyés et désinfectés, évacuation testée, bon écoulement. Appareil remis en route, fonctionnement normal en chaud. Isolant des tuyaux abîmé côté extérieur, à reprendre.</p>`:'')+
+ (e.u?`<div class="stop"><b>Ne touche jamais au gaz de la clim</b><p>Pas de manomètre, pas de raccord desserré. Au moindre doute, appelle Gabriel.</p></div>`:'');
+ $('suite').textContent=i===E.length-1?"Intervention terminée":'Étape suivante';document.querySelector('.st [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})}
+const raz=()=>{S={...N0,c:{}};arme=false;$('neuf').textContent='Recommencer';render();scrollTo(0,0)};
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id!=='neuf'&&arme){arme=false;$('neuf').textContent='Recommencer'}
+ if(d.j){J.p[T]=+d.j;ecrire('jours5',J);render();scrollTo(0,0)}
+ else if(d.k){J.c[d.k]?delete J.c[d.k]:J.c[d.k]=1;ecrire('jours5',J);const y=scrollY;render();scrollTo(0,y)}
+ else if(b.id==='rj'){for(const k in J.c)if(k.startsWith(J.p[T]+'-'))delete J.c[k];ecrire('jours5',J);render();scrollTo(0,0)}
+ else if(d.t){T=d.t;render();scrollTo(0,0)}
+ else if(d.n){const n=+d.n;if(n!==S.n){const o=S.n,c={};for(const k in S.c){const[a,j]=k.split('-').map(Number);if(a<2+Math.min(o,n))c[k]=1;else if(a>=2+o)c[(a-o+n)+'-'+j]=1}if(S.e>=2+o)S.e+=n-o;S.c=c;S.n=n}render()}
+ else if(d.e){S.e=+d.e;render()}
+ else if(d.c){S.c[d.c]?delete S.c[d.c]:S.c[d.c]=1;const y=scrollY;render();scrollTo(0,y)}
+ else if(d.p){S.p=S.p===d.p?'':d.p;render()}
+ else if(d.q){Q[d.q]?delete Q[d.q]:Q[d.q]=1;if(!DEMO)return;ecrire('valid',Q);const y=scrollY;render();scrollTo(0,y);verif()}
+ else if(b.id==='suite'){const E=etapes();if(S.e<E.length-1){S.e++;render();scrollTo(0,0)}else{const m=E.findIndex((x,j)=>!plein(x,j));if(m<0)raz();else{S.e=m;render();scrollTo(0,0);const p=document.createElement('p');p.className='stop';p.setAttribute('role','alert');p.textContent="Il reste des cases à cocher dans cette étape.";$('v').querySelector('.why').after(p)}}}
+ else if(b.id==='neuf'){if(arme)raz();else{arme=true;b.textContent='Tout effacer ?'}}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b||b.disabled)return;const k=jour(),o=P[k]=P[k]||{},h=b.dataset.h;if(h==='c')o.c=o.c?0:1;else if(!o[h])o[h]=new Date().toTimeString().slice(0,5);ecrire('pointage',P);const y=scrollY;render();scrollTo(0,y)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-msg]');if(!b)return;const ko=()=>{let a=b.nextElementSibling;if(!a?.matches('textarea')){a=document.createElement('textarea');a.className='rep';a.readOnly=true;a.rows=7;a.setAttribute('aria-label','Message à copier');a.style.cssText='width:100%;font:inherit;color:inherit;border:0;margin-top:8px';a.value=b.dataset.msg;b.after(a)}a.focus();a.select();b.textContent='Sélectionné : fais Copier'};try{navigator.clipboard.writeText(b.dataset.msg).then(()=>{b.textContent='Copié. Colle-le au 06 25 57 23 03'},ko)}catch{ko()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-envoi]');if(!a)return;P[a.dataset.envoi].s=new Date().toTimeString().slice(0,5);ecrire('pointage',P);setTimeout(()=>{const y=scrollY;render();scrollTo(0,y)},400)});
+const garde=e=>{const m=e.target.dataset?.m;if(!m)return;const k=jour(),o=P[k];if(!o)return;const h=m.length===1&&'aprf'.includes(m),v=e.target.value.trim();if(h&&e.type==='input')return;if(v)o[m]=v;else delete o[m];if(h)o.m=(o.m||'').replace(m,'')+(v?m:'');ecrire('pointage',P);if(h){const y=scrollY;render();scrollTo(0,y);return}const t=document.createElement('template');t.innerHTML=envoi(k);const a=document.querySelector(`[data-envoi="${k}"]`);if(a)a.href=t.content.firstElementChild.href;if($('kmsg'))$('kmsg').innerHTML=kmsg(o)};
+document.addEventListener('input',garde);document.addEventListener('change',garde);
+const net=()=>{$('net').textContent=APC.ligne();$('net').classList.toggle('non',!APC.sur())};
+addEventListener('apc',()=>{net();const x=APC.vue().techs.eros,av=JSON.stringify([G,Q,BG,LP]);G=JEU.f=x.f;BG=JEU.b=x.b;Q=JEU.q=x.q;LP=JSON.stringify([APC.vue().props,APC.attente]);if(av===JSON.stringify([G,Q,BG,LP]))return;if($('fete').open||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName))return;const y=scrollY;render();scrollTo(0,y);verif()});let LP='';net();APC.sync();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,re=()=>{const y=scrollY;render();scrollTo(0,y)};
+ if(b.id==='fin1')declare();
+ if(d.ck){CK=d.ck;declare()}
+ if(b.id==='clo'){const c=$('cl').value.trim();if(!c){$('clm').textContent='Écris le nom du client.';$('cl').focus();return}if(APC.push({t:'inter',k:CK,client:c})){$('fete').close();re()}}
+ if(d.ret&&APC.push({t:'retire',pid:d.ret}))re();
+ if(d.heures){const k=d.heures;envoi(k);if(APC.push({t:'heures',pour:k,v:VAL[k]})){P[k].s=new Date().toTimeString().slice(0,5);ecrire('pointage',P);re()}}
+ if(b.id==='aid'){AID=!AID;re()}
+ if(b.id==='ff'){$('fete').close();re();verif()}
+ if(b.id==='cha')chambre();
+ if(b.id==='veq')$('eqp').scrollIntoView({behavior:'smooth',block:'center'});
+ if(d.av){AV[d.av]=d.va;ecrire('avatar',AV);const D=$('fete'),y=D.scrollTop;chambre();D.scrollTop=y;D.querySelector(`[data-av="${d.av}"][data-va="${d.va}"]`)?.focus({preventScroll:true})}
+ if(d.eq){if(AV.eq[d.eq])delete AV.eq[d.eq];else equipe(d.eq);ecrire('avatar',AV);re()}
+ if(DEMO&&d.x){const m=MO[nv()];if(d.x==='0'){G={clim:0,gaz:0,fioul:0,dep:0};Q={};BG={};VU=EV=0;AV.eq={};ecrire('jeu-vu',0);ecrire('jeu-eq',0);ecrire('avatar',AV)}else if(m){G={...G,[m.k]:d.x==='1'?Math.min(m.o,(G[m.k]||0)+1):m.o};if(d.x==='n'&&m.k==='dep')for(let i=0;i<4;i++)for(let j=0;j<3;j++)Q[i+'-'+j]=1;if(d.x==='n')BG={...BG,[BO[MO.indexOf(m)][0]]:1}}
+  ecrire('jeu-f',G);ecrire('jeu-b',BG);ecrire('valid',Q);re();verif()}});
+render();verif();
+}
+</script></body></html>

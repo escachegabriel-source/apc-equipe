@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arbitre du jeu</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b1b33"><meta name="apple-mobile-web-app-title" content="APC Équipe"><script src="config.js"></script><script src="regles.js"></script><script src="sync.js"></script>
+<meta name="claude:search" content="Page privée de Gabriel pour valider les interventions réussies d'Eros et de Matys, les badges, les savoir-faire et les primes du jeu des techniciens. Autres noms : arbitre, validation du jeu, scores apprentis, primes apprentis.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1728);--ink:light-dark(#0b1b33,#eef4fc);--soft:light-dark(#47576f,#aebdd3);--line:light-dark(#d3deec,#2a3a55);--blue:#1f6fc9;--pale:light-dark(#e8f1fc,#16263f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Archivo,system-ui,sans-serif}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;min-height:48px;cursor:pointer}:focus-visible{outline:3px solid #f0b400;outline-offset:2px}[hidden]{display:none!important}
+.in{max-width:620px;margin:auto;padding-inline:16px}header{background:linear-gradient(#0c2a5e,#1f6fc9);color:#fff;padding:20px 0 0}h1{font-size:30px;font-weight:800;font-stretch:112%;line-height:1.1}
+header p{margin-top:4px}.tabs{display:flex;gap:8px;margin-top:14px}.tabs button{flex:1;border:0;border-radius:14px 14px 0 0;background:#ffffff26;color:#fff;font-weight:800;font-size:19px;min-height:54px}.tabs [aria-pressed=true]{background:var(--bg);color:var(--ink)}
+main{padding-block:16px 60px}h2{font-size:21px;margin:28px 0 6px}.why{color:var(--soft);font-size:15px}
+.et{background:var(--pale);border-radius:12px;padding:12px 14px;font-weight:600}.et.non{background:light-dark(#fff3cf,#3a3010)}
+.d{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.d b{font-size:19px}.d span{font-variant-numeric:tabular-nums}
+.j{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}.j i{display:block;height:100%;transition:width .4s}
+.plus{border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;font-size:20px;width:76px;min-height:60px}.plus:disabled{background:var(--line);color:var(--soft);cursor:default}
+.p{padding:14px 0;border-bottom:1px solid var(--line)}.p b{display:block}.b2{display:flex;gap:8px;margin-top:10px}.b2 button,.tx{flex:1;border:1.5px solid var(--line);border-radius:12px;background:none;font-weight:750}.b2 .ok{background:light-dark(#0f7a53,#11875d);border-color:transparent;color:#fff}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.g button,.s button{border:2px solid var(--line);border-radius:12px;background:none;font-weight:700;padding:6px}.g [aria-pressed=true],.s [aria-pressed=true]{border-color:#f0b400;background:light-dark(#fff3cf,#3a3010)}
+.s{padding:12px 0;border-bottom:1px solid var(--line)}.s div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.pr strong{font-size:22px;font-variant-numeric:tabular-nums}.pr button{border:1.5px solid var(--line);border-radius:12px;background:none;font-weight:700;padding:0 14px}
+.h{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.tx{width:100%;margin-top:10px}
+#m{position:fixed;inset:auto 0 0;padding:14px 16px max(16px,env(safe-area-inset-bottom));background:#0b1b33;color:#fff;font-weight:700;text-align:center;z-index:3}
+</style></head><body>
+<header><div class="in"><h1>Arbitre du jeu</h1><p>Je valide, leur avatar monte.</p><div class="tabs" role="group" aria-label="Technicien"><button type="button" data-t="eros">Eros</button><button type="button" data-t="matys">Matys</button></div></div></header>
+<main class="in" id="v"><p class="why">Chargement…</p></main><div id="m" role="status" hidden></div>
+<script>
+{const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MO=[['clim','Entretien clim',20,10,'#1f6fc9'],['gaz','Chaudière gaz',12,20,'#0f8a5f'],['fioul','Chaudière fioul',10,30,'#c2410c'],['dep','Dépannage clim',8,40,'#a3266e']],BO=[['ram','Ramonage'],['poele','Poêle à granulés'],['pac','Pompe à chaleur'],['thermo','Chauffe-eau thermo']],DEM=["Nettoyer une clim sans aide","Remplir un rapport complet","Gérer le règlement","Mener une intervention du début à la fin"];
+const NOM=k=>(MO.find(x=>x[0]===k)||BO.find(x=>x[0]===k)||[,'Savoir-faire'])[1],PR={eros:'Eros',matys:'Matys'};
+const vide=t=>({prenom:PR[t],f:{clim:0,gaz:0,fioul:0,dep:0},b:{},q:{}});
+let T='eros',D={},mt;const pret={techs:1},vu=()=>{const e=APC.vue();D={techs:e.techs,props:e.props,primes:e.primes,hist:e.hist}};
+const msg=(t,d=2500)=>{$('m').textContent=t;$('m').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('m').hidden=true,d)};
+const te=t=>D.techs[t],sav=R_sav,nv=R_nv;
+const dfr=d=>d?String(d).split('-').reverse().join('/'):'';
+function dessine(){document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===T));if(!pret.techs)return;
+ const x=te(T),n=nv(x),P=Object.entries(D.props).filter(([,p])=>p.tech===T&&p.etat==='attente').sort((a,b)=>String(a[1].date).localeCompare(b[1].date)),R=Object.entries(D.primes).filter(([,p])=>p.tech===T),H=Object.entries(D.hist).filter(([,h])=>h.tech===T).sort((a,b)=>a[1].ts<b[1].ts?1:-1).slice(0,6),ok=APC.sur();
+ $('v').innerHTML=`<p class="et ${ok?'':'non'}">${esc(APC.ligne())}</p>
+ <h2>À valider${P.length?' : '+P.length:''}</h2>${P.length?P.map(([id,p])=>`<div class="p"><b>${esc(NOM(p.k))}${p.client?' chez '+esc(p.client):''}</b><span class="why">${esc(dfr(p.date))}${p.note?' · '+esc(p.note):''}</span><div class="b2"><button type="button" class="ok" data-ok="${esc(id)}">Réussie</button><button type="button" data-non="${esc(id)}">Ne compte pas</button></div></div>`).join('')+(P.length>1?`<button type="button" class="tx" id="tout">Tout valider (${P.length})</button>`:''):`<p class="why">Rien en attente. Quand il finit une intervention, elle arrive ici.</p>`}
+ <h2>Les défis</h2>${MO.map((m,i)=>`<div class="d"><div><b>${m[1]}</b><br><span>${x.f[m[0]]} sur ${m[2]}</span> <span class="why">${i<n?'terminé, ':''}${m[3]} €${i>n?', à suivre':''}</span><div class="j"><i style="width:${Math.min(100,x.f[m[0]]/m[2]*100)}%;background:${m[4]}"></i></div></div><button type="button" class="plus" data-p="${m[0]}" aria-label="Ajouter une réussite : ${m[1]}" ${x.f[m[0]]>=m[2]?'disabled':''}>+ 1</button></div>`).join('')}
+ <h2>Savoir-faire</h2><p class="why">Coche à chaque fois réussie sans aide. Les quatre sont nécessaires pour la prime de 40 €.</p>${DEM.map((d,i)=>`<div class="s"><b>${d}</b><div>${[0,1,2].map(j=>`<button type="button" data-q="${i}-${j}" aria-pressed="${!!x.q[i+'-'+j]}">${j+1}${j?'e':'re'} fois</button>`).join('')}</div></div>`).join('')}
+ <h2>Badges bonus</h2><div class="g">${BO.map(b=>`<button type="button" data-b="${b[0]}" aria-pressed="${!!x.b[b[0]]}">${b[1]}</button>`).join('')}</div>
+ <h2>Primes à verser</h2>${R.length?R.map(([id,p])=>`<div class="pr"><div><strong>${esc(p.montant)} €</strong><br><span class="why">${esc(NOM(p.k))}, gagnée le ${esc(dfr(p.date))}</span></div><button type="button" data-pay="${esc(id)}">${p.payee?'Sur la paie':'Marquer « sur la paie »'}</button></div>`).join(''):`<p class="why">Aucune prime gagnée pour l'instant.</p>`}
+ <h2>Derniers ajouts</h2>${H.length?H.map(([id,h],i)=>`<p class="h">${esc(NOM(h.k))}${h.client?' chez '+esc(h.client):''} <span class="why">${new Date(h.ts).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</span></p>`).join('')+`<button type="button" class="tx" id="ann">Annuler le dernier ajout</button>`:`<p class="why">Rien pour l'instant.</p>`}`}
+const fais=(o,m)=>{const a=nv(te(T));if(!APC.push(o))return;vu();const n=nv(te(T));msg(n>a?`${PR[T]} passe un niveau ! ${MO[n-1][3]} € de prime.`:m,n>a?5000:2500);dessine()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;vu();const x=te(T);
+ if(d.t){T=d.t;dessine();scrollTo(0,0)}
+ else if(d.p)fais({t:'plus',tech:T,k:d.p},`+ 1 pour ${PR[T]}`);
+ else if(d.q)fais({t:'q',tech:T,q:d.q,v:x.q[d.q]?0:1},'Enregistré');
+ else if(d.b)fais({t:'b',tech:T,k:d.b,v:x.b[d.b]?0:1},'Enregistré');
+ else if(d.ok)fais({t:'ok',pid:d.ok},'Validée pour '+PR[T]);
+ else if(d.non)fais({t:'non',pid:d.non},'Elle ne comptera pas.');
+ else if(b.id==='tout')Object.entries(D.props).filter(([,p])=>p.tech===T&&p.etat==='attente').forEach(([id])=>fais({t:'ok',pid:id},'Tout est validé'));
+ else if(d.pay)fais({t:'paye',pid:d.pay,v:!D.primes[d.pay].payee},'Enregistré');
+ else if(b.id==='ann'){const h=Object.entries(D.hist).filter(([,h])=>h.tech===T).sort((a,b)=>a[1].ts<b[1].ts?1:-1)[0];if(h)fais({t:'annule',pid:h[0]},'Annulé')}});
+APC.garde('patron');vu();dessine();addEventListener('apc',()=>{vu();const y=scrollY;dessine();scrollTo(0,y)});APC.sync();
+}
+</script></body></html>
